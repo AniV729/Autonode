@@ -29,3 +29,22 @@ env/
 ENV/
 
 node_modules
+# --- added in repo cleanup ---
+node_modules/
+**/node_modules/
+frontend/build/
+backend/assets/static/
+.jac/
+**/.jac/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+git_*.txt
+*.db
+*.db-shm
+*.db-wal
+tests/smoke_server.log
+eval/server.log

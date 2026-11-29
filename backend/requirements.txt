@@ -1,4 +1,1 @@
-jaclang
-jac-mcp
-requests
-python-dotenv
+jaclang==0.11.2
