@@ -2,6 +2,8 @@
 autonode — Core module
 """
 
+import time;
+
 node Warehouse {
     has name: str;
     has facility_id: str;
@@ -56,7 +58,7 @@ walker HeartbeatMonitor {
     has threshold_seconds: int = 60;
     has stats: dict = {};
 
-    can start with `root entry {
+    can start with Root entry {
         self.alerts = [];
         self.stats = {"total": 0, "online": 0, "degraded": 0, "offline": 0};
         visit [-->];
@@ -108,7 +110,7 @@ walker DeadZoneMapper {
     has dead_zone: list = [];
     has affected_area: dict = {};
 
-    can start with `root entry {
+    can start with Root entry {
         self.dead_zone = [];
         self.affected_area = {};
         visit [-->];
@@ -144,7 +146,7 @@ walker RootCauseAnalyzer {
     has target_sensor_id: str;
     has diagnosis: dict = {};
 
-    can start with `root entry {
+    can start with Root entry {
         self.diagnosis = {};
         visit [-->];
     }
@@ -191,7 +193,7 @@ walker ReroutingAgent {
     has success: bool = False;
     has reroute_details: dict = {};
 
-    can start with `root entry {
+    can start with Root entry {
         self.success = False;
         self.reroute_details = {};
         visit [-->];
@@ -221,11 +223,16 @@ walker DispatchAgent {
     has diagnosis: dict = {};
     has webhook_url: str = "";
     has work_order: str = "";
+    has work_order_data: dict = {};
     has order_sent: bool = False;
 
-    can start with `root entry {
+    # work_order_data structure ported from the `anish` branch (Anish Nandamuri);
+    # server.jac:api_dispatch reads it.
+    can start with Root entry {
         diag = self.diagnosis;
         urgency = "CRITICAL" if diag.get("cause") in ["BATTERY_DEAD", "HARDWARE_FAULT"] else "HIGH";
+        created_at = time.time();
+        work_order_id = "WO-" + str(int(created_at * 1000));
 
         self.work_order = (
             "========================================\n"
@@ -241,8 +248,24 @@ walker DispatchAgent {
             "========================================"
         );
 
+        self.work_order_data = {
+            "id": work_order_id,
+            "sensor_id": diag.get("sensor_id", "unknown"),
+            "sensor_type": diag.get("sensor_type", "unknown"),
+            "zone": diag.get("zone", "unknown"),
+            "location": diag.get("location", "unknown"),
+            "router_id": diag.get("router_id", "unknown"),
+            "cause": diag.get("cause", "UNKNOWN"),
+            "recommended_action": diag.get("recommended_action", "Inspect sensor."),
+            "urgency": urgency,
+            "created_at": created_at,
+            "order_sent": False,
+            "channel_status": {}
+        };
+
         report {
             "work_order": self.work_order,
+            "work_order_data": self.work_order_data,
             "sensor_id": diag.get("sensor_id", "unknown"),
             "order_sent": False
         };
@@ -253,7 +276,7 @@ walker run_pipeline {
     has webhook_url: str = "";
     has results: dict = {};
 
-    can start with `root entry {
+    can start with Root entry {
         results = {
             "alerts": [],
             "diagnoses": [],
@@ -262,26 +285,26 @@ walker run_pipeline {
             "stats": {}
         };
 
-        monitor = root spawn HeartbeatMonitor();
+        monitor = here spawn HeartbeatMonitor();
         results["alerts"] = monitor.alerts;
         results["stats"] = monitor.stats;
 
         for alert in monitor.alerts {
             if alert["severity"] in ["warning", "critical"] {
                 sid = alert["sensor_id"];
-                diagnoser = root spawn RootCauseAnalyzer(sid);
+                diagnoser = here spawn RootCauseAnalyzer(sid);
                 results["diagnoses"].append(diagnoser.diagnosis);
 
                 auto_fixable = ["ROUTER_OVERLOAD", "NETWORK_CONGESTION"];
                 if diagnoser.diagnosis.get("cause") in auto_fixable {
-                    rerouter = root spawn ReroutingAgent(sid);
+                    rerouter = here spawn ReroutingAgent(sid);
                     results["reroutes"].append(rerouter.reroute_details);
                     if not rerouter.success {
-                        dispatcher = root spawn DispatchAgent(diagnoser.diagnosis);
+                        dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
                         results["work_orders"].append(dispatcher.work_order);
                     }
                 } else {
-                    dispatcher = root spawn DispatchAgent(diagnoser.diagnosis);
+                    dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
                     results["work_orders"].append(dispatcher.work_order);
                 }
             }
@@ -296,7 +319,7 @@ walker simulate_dropout {
     has target_sensor_id: str;
     has done: bool = False;
 
-    can start with `root entry { visit [-->]; }
+    can start with Root entry { visit [-->]; }
     can go_on with Warehouse entry { visit [-->]; }
     can go_zone with Zone entry { visit [-->]; }
     can go_router with Router entry { visit [-->]; }
@@ -313,7 +336,7 @@ walker simulate_dropout {
 walker reset_sensors {
     has count: int = 0;
 
-    can start with `root entry { self.count = 0; visit [-->]; }
+    can start with Root entry { self.count = 0; visit [-->]; }
     can go_on with Warehouse entry { visit [-->]; }
     can go_zone with Zone entry { visit [-->]; }
     can go_router with Router entry { visit [-->]; }
@@ -334,7 +357,7 @@ walker get_graph_state {
     has routers_data: list = [];
     has sensors_data: list = [];
 
-    can start with `root entry { visit [-->]; }
+    can start with Root entry { visit [-->]; }
 
     can read_wh with Warehouse entry {
         self.warehouse_data = {"name": here.name, "facility_id": here.facility_id};

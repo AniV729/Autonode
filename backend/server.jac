@@ -154,7 +154,7 @@ walker:pub api_state {
     }
 
     can start with entry {
-        snap = root spawn get_graph_state();
+        snap = here spawn get_graph_state();
         report {
             "warehouse": snap.warehouse_data,
             "zones": snap.zones_data,
@@ -239,7 +239,7 @@ walker:pub api_ingest {
         });
 
         if self.auto_run {
-            pipeline = root spawn run_pipeline();
+            pipeline = here spawn run_pipeline();
             handled = automation_runtime.handle_pipeline_results(pipeline.results, self.source);
             report {
                 "status": "ingested",
@@ -265,7 +265,7 @@ walker:pub api_heartbeat {
     }
 
     can start with entry {
-        monitor = root spawn HeartbeatMonitor();
+        monitor = here spawn HeartbeatMonitor();
         metrics = automation_runtime.record_heartbeat(monitor.alerts, monitor.stats);
         report {
             "alerts": monitor.alerts,
@@ -285,7 +285,7 @@ walker:pub api_simulate_dropout {
     }
 
     can start with entry {
-        root spawn simulate_dropout(self.sensor_id);
+        here spawn simulate_dropout(self.sensor_id);
         automation_runtime.record_ingest({
             "sensor_id": self.sensor_id,
             "source": "simulator",
@@ -294,7 +294,7 @@ walker:pub api_simulate_dropout {
         });
 
         if self.auto_run {
-            pipeline = root spawn run_pipeline();
+            pipeline = here spawn run_pipeline();
             handled = automation_runtime.handle_pipeline_results(pipeline.results, "simulator");
             report {
                 "status": "dropout_simulated",
@@ -322,7 +322,7 @@ walker:pub api_run_pipeline {
     }
 
     can start with entry {
-        pipeline = root spawn run_pipeline();
+        pipeline = here spawn run_pipeline();
         handled = automation_runtime.handle_pipeline_results(pipeline.results, self.source);
         report {
             "status": "pipeline_completed",
@@ -341,7 +341,7 @@ walker:pub api_diagnose {
     }
 
     can start with entry {
-        diagnoser = root spawn RootCauseAnalyzer(self.sensor_id);
+        diagnoser = here spawn RootCauseAnalyzer(self.sensor_id);
         report diagnoser.diagnosis;
     }
 }
@@ -354,13 +354,13 @@ walker:pub api_dispatch {
     }
 
     can start with entry {
-        diagnoser = root spawn RootCauseAnalyzer(self.sensor_id);
+        diagnoser = here spawn RootCauseAnalyzer(self.sensor_id);
         if len(diagnoser.diagnosis) == 0 {
             report {"status": "sensor_not_found", "sensor_id": self.sensor_id};
             return;
         }
 
-        dispatcher = root spawn DispatchAgent(diagnoser.diagnosis);
+        dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
         delivery = automation_runtime.deliver_work_order(dispatcher.work_order_data);
         report {
             "sensor_id": self.sensor_id,
@@ -400,7 +400,7 @@ walker:pub api_reset {
     }
 
     can start with entry {
-        resetter = root spawn reset_sensors();
+        resetter = here spawn reset_sensors();
         automation_runtime.reset(self.reset_metrics);
         report {
             "status": "reset",
