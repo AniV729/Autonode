@@ -1,4 +1,8 @@
-"""In-memory automation state with bounded retention."""
+"""In-memory automation state with bounded retention.
+
+Originally authored by Anish Nandamuri (branch `anish`, bf46f45c). Counters
+only; no monetary estimates (an earlier hardcoded $-per-event "savings"
+figure was removed because it was not based on any data)."""
 
 from __future__ import annotations
 
@@ -24,7 +28,7 @@ _totals: Dict[str, Any] = {
     "dispatches_created": 0,
     "dispatches_sent": 0,
     "dispatches_avoided": 0,
-    "estimated_savings_usd": 0.0,
+    "duplicates_suppressed": 0,
     "last_updated_at": 0.0,
 }
 
@@ -92,7 +96,6 @@ def deliver_work_order(work_order: Dict[str, Any]) -> Dict[str, Any]:
     _totals["dispatches_created"] += 1
     if normalized["order_sent"]:
         _totals["dispatches_sent"] += 1
-    _totals["estimated_savings_usd"] += 2100.0
     _touch()
     return delivery
 
@@ -106,7 +109,7 @@ def handle_pipeline_results(results: Dict[str, Any], source: str = "manual") -> 
     _totals["incidents_total"] += len(alerts)
     _totals["auto_healed"] += len(reroutes)
     _totals["dispatches_avoided"] += len(reroutes)
-    _totals["estimated_savings_usd"] += float(len(reroutes) * 5200.0)
+    _totals["duplicates_suppressed"] += len(enriched.get("suppressed_duplicates") or [])
 
     normalized_work_orders: List[Dict[str, Any]] = []
     for idx, wo in enumerate(work_orders):
@@ -119,7 +122,6 @@ def handle_pipeline_results(results: Dict[str, Any], source: str = "manual") -> 
         _totals["dispatches_created"] += 1
         if normalized["order_sent"]:
             _totals["dispatches_sent"] += 1
-        _totals["estimated_savings_usd"] += 2100.0
 
     enriched["work_orders"] = normalized_work_orders
     _events.append(
@@ -165,7 +167,7 @@ def reset(reset_metrics: bool = False) -> Dict[str, Any]:
                 "dispatches_created": 0,
                 "dispatches_sent": 0,
                 "dispatches_avoided": 0,
-                "estimated_savings_usd": 0.0,
+                "duplicates_suppressed": 0,
             }
         )
     _touch()

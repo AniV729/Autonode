@@ -53,7 +53,11 @@ def find_jac() -> str:
     return found
 
 
-def start_server(port: int, log_path: pathlib.Path) -> subprocess.Popen:
+def start_server(port: int, log_path: pathlib.Path, fresh: bool = False) -> subprocess.Popen:
+    """Start `jac start server.jac`. fresh=True deletes the persisted graph
+    (backend/.jac/data) first, so api_setup builds a brand-new warehouse."""
+    if fresh:
+        shutil.rmtree(BACKEND / ".jac" / "data", ignore_errors=True)
     log = open(log_path, "w", encoding="utf-8", errors="replace")
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1")
     proc = subprocess.Popen([find_jac(), "start", "server.jac", "-p", str(port)],
@@ -93,7 +97,7 @@ def main() -> int:
     proc = None
     base = args.url
     if not base:
-        proc = start_server(args.port, ROOT / "tests" / "smoke_server.log")
+        proc = start_server(args.port, ROOT / "tests" / "smoke_server.log", fresh=True)
         base = f"http://localhost:{args.port}"
     ok = 0
     try:

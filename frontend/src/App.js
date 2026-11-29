@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 
 const API = "http://localhost:8000";
 
-// ─── FALLBACK MOCK DATA ───────────────────────────────────────────────────────
+// ─── SEEDED LAYOUT (shown until the backend responds; no fake events) ───────────────────────────────────────────────────────
 const INITIAL_SENSORS = [
   { id: "SEN-001", type: "temp",      zone: "Cold Storage",    router: "RTR-001", x: 100, y: 130, status: "online",   rssi: -52, battery: 91 },
   { id: "SEN-002", type: "temp",      zone: "Cold Storage",    router: "RTR-001", x: 200, y: 100, status: "online",   rssi: -58, battery: 84 },
@@ -51,15 +51,28 @@ const STATUS_COLOR = {
   offline:  { dot: "#ef4444", glow: "0 0 12px #ef444499" },
 };
 
-async function apiPost(endpoint, body = {}) {
+const FAILURE_MODES = [
+  { value: "obstruction",     label: "Obstruction (weak signal)" },
+  { value: "battery",         label: "Dead battery" },
+  { value: "router_overload", label: "Router overload" },
+  { value: "hardware",        label: "Hardware fault" },
+];
+
+// Jac 0.11 wraps responses as { ok, data: { result, reports: [...] } } and
+// returns HTTP 200 even when a walker raises (error is in data.error).
+// Nested walkers report first; the endpoint's own summary is the LAST report.
+export async function apiPost(endpoint, body = {}) {
   const res = await fetch(`${API}/walker/${endpoint}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const data = await res.json();
-  if (data.reports && data.reports.length > 0) return data.reports[0];
-  return data;
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${endpoint}`);
+  const json = await res.json();
+  const payload = json.data || json;
+  if (payload.error) throw new Error(`${endpoint}: ${payload.error}`);
+  const reports = payload.reports || [];
+  return reports.length > 0 ? reports[reports.length - 1] : payload;
 }
 
 function AgentBadge({ name }) {
@@ -140,8 +153,9 @@ export default function Autonode() {
   const [running, setRunning]           = useState(false);
   const [backendStatus, setBackendStatus] = useState("connecting");
   const [backendReady, setBackendReady] = useState(false);
+  const [targetSensor, setTargetSensor] = useState("SEN-042");
+  const [failureMode, setFailureMode]   = useState("obstruction");
   const logRef = useRef(null);
-  const timersRef = useRef([]);
 
   useEffect(() => {
     if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight;
@@ -152,144 +166,114 @@ export default function Autonode() {
     setFreshLog(agent + msg);
   }
 
+  // Map/sidebar always reflect the backend graph; nothing is painted client-side.
+  async function refreshState() {
+    const state = await apiPost("api_state");
+    if (state?.sensors?.length > 0) {
+      setSensors(state.sensors.map(s => ({
+        id: s.id, type: s.type, zone: s.zone, router: s.router,
+        x: s.x, y: s.y, status: s.status, rssi: s.rssi, battery: s.battery,
+        injected_fault: s.injected_fault, open_work_order: s.open_work_order,
+      })));
+    }
+    if (state?.routers?.length > 0) {
+      setRouters(state.routers.map(r => ({ id: r.router_id, zone: r.zone, x: r.x, y: r.y, load: r.load })));
+    }
+    return state;
+  }
+
   // Init backend on mount
   useEffect(() => {
     async function init() {
       try {
-        addLog("System", "Connecting to autonode Jac backend…", "info");
-        await apiPost("api_setup");
-        addLog("System", "Warehouse graph initialized ✓", "success");
-        const state = await apiPost("api_state");
-        if (state?.sensors?.length > 0) {
-          setSensors(state.sensors.map(s => ({
-            id: s.id, type: s.type, zone: s.zone, router: s.router,
-            x: s.x, y: s.y, status: s.status, rssi: s.rssi, battery: s.battery,
-          })));
-          if (state.routers?.length > 0) {
-            setRouters(state.routers.map(r => ({
-              id: r.router_id, zone: r.zone, x: r.x, y: r.y, load: r.load,
-            })));
-          }
-          addLog("System", `${state.sensors.length} sensors loaded from live Jac graph ✓`, "success");
-        }
+        addLog("System", "Connecting to Jac backend at localhost:8000…", "info");
+        const setup = await apiPost("api_setup");
+        addLog("System", `Warehouse graph ${setup.status === "initialized" ? "initialized" : "loaded"} (simulated)`, "success");
+        const state = await refreshState();
+        addLog("System", `${state?.sensors?.length || 0} sensors loaded from the Jac graph`, "success");
         setBackendReady(true);
         setBackendStatus("live");
       } catch (e) {
-        addLog("System", "Backend unavailable — running in demo mode", "warn");
-        setBackendStatus("demo");
+        addLog("System", "Backend not reachable. Start it with ./run.ps1 or ./run.sh. No demo is shown while offline.", "error");
+        setBackendStatus("offline");
       }
     }
     init();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Poll live state every 5s
   useEffect(() => {
     if (!backendReady) return;
-    const interval = setInterval(async () => {
-      try {
-        const state = await apiPost("api_state");
-        if (state?.sensors?.length > 0) {
-          setSensors(prev => prev.map(s => {
-            const live = state.sensors.find(ls => ls.id === s.id);
-            return live ? { ...s, status: live.status, rssi: live.rssi, battery: live.battery } : s;
-          }));
-        }
-      } catch (e) {}
-    }, 5000);
+    const interval = setInterval(() => { refreshState().catch(() => {}); }, 5000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [backendReady]);
 
   async function runSimulation() {
-    if (running) return;
+    if (running || !backendReady) return;
     setRunning(true);
     setLog([]);
-    setWorkOrders([]);
-
-    if (backendReady) {
-      try {
-        addLog("HeartbeatMonitor", "Patrol cycle started — scanning 24 sensors", "info");
-        await apiPost("api_simulate_dropout", { sensor_id: "SEN-042" });
-        addLog("HeartbeatMonitor", "SEN-042 last_ping delta exceeded threshold — flagged OFFLINE", "error");
-        setSensors(prev => prev.map(s => s.id === "SEN-042" ? { ...s, status: "offline", rssi: -95 } : s));
-
-        await new Promise(r => setTimeout(r, 1000));
-        addLog("DeadZoneMapper", "Mapping dead zone around SEN-042…", "info");
-        await new Promise(r => setTimeout(r, 800));
-        addLog("RootCauseAnalyzer", "Analyzing root cause — battery, RSSI, router load…", "info");
-
-        const result = await apiPost("api_run_pipeline");
-        await new Promise(r => setTimeout(r, 600));
-
-        if (result?.diagnoses?.length > 0) {
-          const diag = result.diagnoses[0];
-          addLog("RootCauseAnalyzer", `cause: ${diag.cause}  confidence: ${Math.round((diag.confidence || 0.78) * 100)}%`, "success");
-          addLog("RootCauseAnalyzer", `action: ${diag.recommended_action}`, "info");
-        }
-
-        await new Promise(r => setTimeout(r, 600));
-
-        if (result?.work_orders?.length > 0) {
-          addLog("DispatchAgent", "Generating work order…", "info");
-          await new Promise(r => setTimeout(r, 500));
-          addLog("DispatchAgent", "Work order dispatched to maintenance team ✓", "success");
-          const diag = result.diagnoses?.[0] || {};
-          setWorkOrders([{
-            id: `WO-${Date.now()}`,
-            sensor: "SEN-042",
-            cause: diag.cause || "HARDWARE_FAULT",
-            urgency: diag.cause === "BATTERY_DEAD" ? "CRITICAL" : "HIGH",
-            location: diag.location || "Cold Storage — Row 3, Bay 2",
-            action: diag.recommended_action || "Inspect sensor hardware on-site",
-            ts: Date.now(),
-          }]);
-        } else {
-          addLog("ReroutingAgent", "Attempting mesh reroute…", "info");
-          await new Promise(r => setTimeout(r, 800));
-          addLog("ReroutingAgent", "SEN-042 rerouted. Self-heal SUCCESS ✓", "success");
-          setSensors(prev => prev.map(s => s.id === "SEN-042" ? { ...s, status: "degraded" } : s));
-          addLog("DispatchAgent", "Self-heal succeeded. No work order required.", "success");
-        }
-      } catch (e) {
-        addLog("System", `Backend error: ${e.message}`, "error");
+    try {
+      addLog("System", `Injecting SIMULATED fault "${failureMode}" into ${targetSensor}`, "warn");
+      const t0 = performance.now();
+      const res = await apiPost("api_simulate_dropout", { sensor_id: targetSensor, failure_mode: failureMode });
+      const ms = Math.round(performance.now() - t0);
+      if (res.status !== "dropout_simulated") {
+        addLog("System", `Backend returned status: ${res.status}`, "error");
+        return;
       }
+      const p = res.pipeline || {};
+      const alerts = p.alerts || [];
+      addLog("HeartbeatMonitor",
+        alerts.length
+          ? `${alerts.length} missed heartbeat(s): ${alerts.map(a => `${a.sensor_id} (${a.severity}, ${a.elapsed}s since last ping)`).join(", ")}`
+          : "No missed heartbeats",
+        alerts.length ? "error" : "success");
+      if (p.dead_zone?.dead_sensors) {
+        addLog("DeadZoneMapper", `${p.dead_zone.dead_sensors} sensor(s) not online: ${p.dead_zone.sensor_ids.join(", ")}`, "info");
+      }
+      (p.diagnoses || []).forEach(d =>
+        addLog("RootCauseAnalyzer", `${d.sensor_id}: ${d.cause} (rule: ${d.rule})`, "success"));
+      (p.reroutes || []).forEach(r =>
+        addLog("ReroutingAgent", `${r.sensor_id} reassigned ${r.old_router} → ${r.new_router} (simulated). No work order needed.`, "success"));
+      (p.reroute_failures || []).forEach(f =>
+        addLog("ReroutingAgent", `${f.sensor_id}: reroute not possible (${f.reason})`, "warn"));
+      (p.work_orders || []).forEach(wo =>
+        addLog("DispatchAgent", `Work order ${wo.id} opened. Notification ${wo.order_sent ? "sent" : "not sent (no Slack/SMTP configured)"}.`, "info"));
+      (p.suppressed_duplicates || []).forEach(d =>
+        addLog("DispatchAgent", `${d.sensor_id}: duplicate suppressed, ${d.open_work_order} is already open`, "info"));
+      addLog("System", `Pipeline round-trip: ${ms} ms`, "info");
+
+      setWorkOrders(prev => [
+        ...(p.work_orders || []).map(wo => ({
+          id: wo.id, sensor: wo.sensor_id, cause: wo.cause, rule: wo.rule,
+          urgency: wo.urgency, location: wo.location, action: wo.recommended_action,
+        })),
+        ...prev,
+      ]);
+      await refreshState();
+    } catch (e) {
+      addLog("System", `Backend error: ${e.message}`, "error");
+    } finally {
       setRunning(false);
-    } else {
-      // Demo fallback
-      const events = [
-        { t: 0,     agent: "HeartbeatMonitor",   msg: "Patrol cycle started — scanning 24 sensors", type: "info" },
-        { t: 1200,  agent: "HeartbeatMonitor",   msg: "SEN-042 last_ping delta: 614s — threshold exceeded", type: "warn" },
-        { t: 2000,  agent: "HeartbeatMonitor",   msg: "SEN-042 flagged OFFLINE (severity: critical)", type: "error", sid: "SEN-042", ns: "offline" },
-        { t: 3400,  agent: "DeadZoneMapper",     msg: "Mapping dead zone around SEN-042…", type: "info" },
-        { t: 4600,  agent: "DeadZoneMapper",     msg: "RSSI neighbors: -71, -74, -68 dBm. Zone isolated.", type: "info" },
-        { t: 6000,  agent: "RootCauseAnalyzer",  msg: "Analyzing — battery:87%, router_load:68%, neighbors:3", type: "info" },
-        { t: 8200,  agent: "RootCauseAnalyzer",  msg: "cause: PHYSICAL_OBSTRUCTION  confidence: 78%", type: "success" },
-        { t: 9500,  agent: "ReroutingAgent",     msg: "RTR-002 load 68% > threshold. Scanning alternates…", type: "info" },
-        { t: 11000, agent: "ReroutingAgent",     msg: "SEN-042 rerouted via RTR-003. Self-heal SUCCESS ✓", type: "success", sid: "SEN-042", ns: "degraded" },
-        { t: 12800, agent: "DispatchAgent",      msg: "Self-heal succeeded. No work order required.", type: "success" },
-      ];
-      events.forEach(ev => {
-        const tid = setTimeout(() => {
-          addLog(ev.agent, ev.msg, ev.type);
-          if (ev.sid) setSensors(prev => prev.map(s => s.id === ev.sid ? { ...s, status: ev.ns } : s));
-        }, ev.t);
-        timersRef.current.push(tid);
-      });
-      const endTid = setTimeout(() => setRunning(false), 14000);
-      timersRef.current.push(endTid);
     }
   }
 
   async function handleReset() {
-    timersRef.current.forEach(clearTimeout);
-    timersRef.current = [];
-    setSensors(INITIAL_SENSORS.map(s => ({ ...s, status: "online" })));
     setLog([]);
     setWorkOrders([]);
-    if (backendReady) {
-      try { await apiPost("api_reset"); addLog("System", "All sensors reset ✓", "success"); } catch (e) {}
+    if (!backendReady) return;
+    try {
+      await apiPost("api_reset", { reset_metrics: true });
+      await refreshState();
+      addLog("System", "All sensors and routers reset to seeded values", "success");
+    } catch (e) {
+      addLog("System", `Backend error: ${e.message}`, "error");
     }
   }
 
+  const selectedLive = selected ? (sensors.find(x => x.id === selected.id) || selected) : null;
   const online   = sensors.filter(s => s.status === "online").length;
   const degraded = sensors.filter(s => s.status === "degraded").length;
   const offline  = sensors.filter(s => s.status === "offline").length;
@@ -332,12 +316,16 @@ export default function Autonode() {
     },
     simBtn: {
       margin: "12px 16px", padding: "10px 0",
-      background: running ? "#1e293b" : "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
+      background: running || !backendReady ? "#1e293b" : "linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%)",
       border: "none", borderRadius: 6,
-      color: running ? "#475569" : "#fff",
+      color: running || !backendReady ? "#475569" : "#fff",
       fontSize: 12, fontWeight: 700, letterSpacing: "0.08em",
-      cursor: running ? "not-allowed" : "pointer",
+      cursor: running || !backendReady ? "not-allowed" : "pointer",
       textTransform: "uppercase", fontFamily: "inherit",
+    },
+    select: {
+      flex: 1, background: "#0f1f38", color: "#e2e8f0", border: "1px solid #1e3a5f",
+      borderRadius: 4, padding: "6px", fontSize: 11, fontFamily: "inherit",
     },
     resetBtn: {
       margin: "0 16px 12px", padding: "6px 0",
@@ -374,11 +362,11 @@ export default function Autonode() {
       <header style={s.header}>
         <div>
           <span style={{ fontSize: 18, fontWeight: 800, color: "#38bdf8", textTransform: "uppercase", letterSpacing: "-0.03em" }}>autonode</span>
-          <span style={{ fontSize: 10, color: "#475569", letterSpacing: "0.15em", marginLeft: 2 }}> / AI Dead Zone Hunter</span>
+          <span style={{ fontSize: 10, color: "#475569", letterSpacing: "0.15em", marginLeft: 2 }}> / rule-based sensor-dropout triage · SIMULATED data</span>
         </div>
         <div style={{ flex: 1 }} />
         <span style={s.badge}>
-          {backendStatus === "live" ? "● LIVE JAC" : backendStatus === "demo" ? "◌ DEMO" : "⟳ CONNECTING"}
+          {backendStatus === "live" ? "● LIVE JAC BACKEND" : backendStatus === "offline" ? "✕ BACKEND OFFLINE" : "⟳ CONNECTING"}
         </span>
         <div style={s.pill("#22c55e")}>
           <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", display: "inline-block", animation: "pulse 2s infinite" }} />
@@ -420,7 +408,7 @@ export default function Autonode() {
             );
           })}
           {sensors.map(sen => (
-            <SensorNode key={sen.id} sensor={sen} selected={selected?.id === sen.id} onClick={setSelected} />
+            <SensorNode key={sen.id} sensor={sen} selected={selected?.id === sen.id} onClick={sen => { setSelected(sen); setTargetSensor(sen.id); }} />
           ))}
         </svg>
         <div style={{
@@ -440,9 +428,17 @@ export default function Autonode() {
       </main>
 
       <aside style={s.sidebar}>
-        <div style={s.sh}>Simulation</div>
-        <button style={s.simBtn} onClick={runSimulation} disabled={running}>
-          {running ? "⏳  Agents Running…" : "▶  Simulate Dropout — SEN-042"}
+        <div style={s.sh}>Simulation (injects a labeled fault)</div>
+        <div style={{ display: "flex", gap: 8, padding: "12px 16px 0" }}>
+          <select aria-label="Sensor" value={targetSensor} onChange={e => setTargetSensor(e.target.value)} style={s.select}>
+            {[...sensors].sort((a, b) => a.id.localeCompare(b.id)).map(sen => <option key={sen.id} value={sen.id}>{sen.id}</option>)}
+          </select>
+          <select aria-label="Failure mode" value={failureMode} onChange={e => setFailureMode(e.target.value)} style={{ ...s.select, flex: 2 }}>
+            {FAILURE_MODES.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}
+          </select>
+        </div>
+        <button style={s.simBtn} onClick={runSimulation} disabled={running || !backendReady}>
+          {!backendReady ? "Backend offline" : running ? "⏳  Running pipeline…" : `▶  Simulate fault: ${targetSensor}`}
         </button>
         <button style={s.resetBtn} onClick={handleReset}>↺ Reset All Sensors</button>
 
@@ -469,7 +465,8 @@ export default function Autonode() {
                     <span style={{ background: "#ef444422", color: "#ef4444", borderRadius: 3, padding: "1px 6px", fontSize: 10 }}>{wo.urgency}</span>
                   </div>
                   <div style={{ color: "#94a3b8", marginBottom: 4 }}>📍 {wo.location}</div>
-                  <div style={{ color: "#f59e0b", marginBottom: 6 }}>⚠ {wo.cause}</div>
+                  <div style={{ color: "#94a3b8", marginBottom: 4 }}>📟 {wo.sensor}</div>
+                  <div style={{ color: "#f59e0b", marginBottom: 6 }}>⚠ {wo.cause} <span style={{ color: "#64748b" }}>(rule: {wo.rule})</span></div>
                   <div style={{ color: "#64748b" }}>→ {wo.action}</div>
                 </div>
               ))}
@@ -477,23 +474,25 @@ export default function Autonode() {
           </>
         )}
 
-        {selected && (
+        {selectedLive && (
           <div style={s.detail}>
             <div style={{ color: "#475569", fontSize: 10, letterSpacing: "0.1em", marginBottom: 8 }}>SENSOR DETAIL</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 12px" }}>
               {[
-                ["ID", selected.id],
-                ["Type", `${TYPE_ICONS[selected.type]} ${selected.type}`],
-                ["Zone", selected.zone],
-                ["Router", selected.router],
-                ["RSSI", `${selected.rssi} dBm`],
-                ["Battery", `${selected.battery}%`],
-                ["Status", selected.status.toUpperCase()],
+                ["ID", selectedLive.id],
+                ["Type", `${TYPE_ICONS[selectedLive.type]} ${selectedLive.type}`],
+                ["Zone", selectedLive.zone],
+                ["Router", selectedLive.router],
+                ["RSSI", `${selectedLive.rssi} dBm`],
+                ["Battery", `${selectedLive.battery}%`],
+                ["Status", selectedLive.status.toUpperCase()],
+                ["Injected fault (sim)", selectedLive.injected_fault || "none"],
+                ["Open work order", selectedLive.open_work_order || "none"],
               ].map(([k, v]) => (
-                <>
+                <Fragment key={k}>
                   <span style={{ color: "#475569", fontSize: 11 }}>{k}</span>
-                  <span style={{ color: STATUS_COLOR[selected.status]?.dot || "#22c55e", fontSize: 11, fontWeight: 700 }}>{v}</span>
-                </>
+                  <span style={{ color: STATUS_COLOR[selectedLive.status]?.dot || "#22c55e", fontSize: 11, fontWeight: 700 }}>{v}</span>
+                </Fragment>
               ))}
             </div>
             <button onClick={() => setSelected(null)}
