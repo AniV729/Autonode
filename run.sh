@@ -9,10 +9,16 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 BACKEND="$ROOT/backend"; FRONTEND="$ROOT/frontend"; VENV="$BACKEND/.venv"
 MODE="${1:-run}"
 
-PY_SYS="$(command -v python3 || command -v python || true)"
-[ -n "$PY_SYS" ] || { echo "Missing python (3.11+ required)"; exit 1; }
-"$PY_SYS" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
-  || { echo "Python 3.11+ required"; exit 1; }
+# Pick the first interpreter that actually runs and is >= 3.11
+# (on Windows `python3` can be a Microsoft Store stub that just prints a message).
+PY_SYS=""
+for c in python3 python py; do
+  if command -v "$c" >/dev/null 2>&1 && \
+     "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; then
+    PY_SYS="$c"; break
+  fi
+done
+[ -n "$PY_SYS" ] || { echo "Python 3.11+ required (none found on PATH)"; exit 1; }
 
 if [ -x "$VENV/bin/jac" ]; then BIN="$VENV/bin"; elif [ -x "$VENV/Scripts/jac.exe" ]; then BIN="$VENV/Scripts"; else
   echo "[setup] creating backend/.venv and installing backend/requirements.txt"
