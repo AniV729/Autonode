@@ -1,23 +1,17 @@
 """
-Autonode - REST API Server
+Autonode - REST API Server.
+Every `walker:pub api_*` below becomes POST /walker/<name> via `jac start`.
+All data is SIMULATED; all decision logic is rule-based (see main.jac).
 """
 
 import time;
 import automation_runtime;
-import from sentinelmesh_ui {
-    ui_main, run_incident, reset_ui, add_log, record_incident
-}
 
 import from main {
     Warehouse, Zone, Router, Sensor,
-    HeartbeatMonitor, RootCauseAnalyzer, DispatchAgent,
-    run_pipeline, simulate_dropout, reset_sensors, get_graph_state
-}
-
-walker:pub root {
-    can start with entry {
-        walker_call("ui_main");
-    }
+    HeartbeatMonitor, RootCauseAnalyzer, DispatchAgent, MarkWorkOrder,
+    run_pipeline, simulate_dropout, simulate_healthy_pings, reset_sensors,
+    get_graph_state, FAILURE_MODES
 }
 
 walker:pub api_setup {
@@ -203,6 +197,10 @@ walker:pub api_ingest {
 
                             sensor.last_ping = ping_ts;
                             sensor.status = self.status if self.status != "" else "online";
+                            sensor.injected_fault = "";
+                            if sensor.status == "online" {
+                                sensor.open_work_order = "";
+                            }
 
                             updated = {
                                 "sensor_id": sensor.sensor_id,
@@ -265,6 +263,7 @@ walker:pub api_heartbeat {
     }
 
     can start with entry {
+        here spawn simulate_healthy_pings();
         monitor = here spawn HeartbeatMonitor();
         metrics = automation_runtime.record_heartbeat(monitor.alerts, monitor.stats);
         report {
@@ -278,6 +277,7 @@ walker:pub api_heartbeat {
 
 walker:pub api_simulate_dropout {
     has sensor_id: str = "SEN-042";
+    has failure_mode: str = "obstruction";
     has auto_run: bool = True;
 
     obj __specs__ {
@@ -285,11 +285,20 @@ walker:pub api_simulate_dropout {
     }
 
     can start with entry {
-        here spawn simulate_dropout(self.sensor_id);
+        if self.failure_mode not in FAILURE_MODES {
+            report {"status": "invalid_failure_mode", "failure_mode": self.failure_mode, "valid": FAILURE_MODES};
+            return;
+        }
+        injector = here spawn simulate_dropout(self.sensor_id, self.failure_mode);
+        if not injector.done {
+            report {"status": "sensor_not_found", "sensor_id": self.sensor_id};
+            return;
+        }
         automation_runtime.record_ingest({
             "sensor_id": self.sensor_id,
             "source": "simulator",
-            "status": "offline",
+            "event_type": "simulated_fault",
+            "failure_mode": self.failure_mode,
             "received_at": time.time()
         });
 
@@ -299,6 +308,7 @@ walker:pub api_simulate_dropout {
             report {
                 "status": "dropout_simulated",
                 "sensor_id": self.sensor_id,
+                "failure_mode": self.failure_mode,
                 "pipeline": handled.get("results", {}),
                 "business_metrics": handled.get("business_metrics", automation_runtime.get_metrics())
             };
@@ -308,6 +318,7 @@ walker:pub api_simulate_dropout {
         report {
             "status": "dropout_simulated",
             "sensor_id": self.sensor_id,
+            "failure_mode": self.failure_mode,
             "pipeline": {},
             "business_metrics": automation_runtime.get_metrics()
         };
@@ -360,7 +371,17 @@ walker:pub api_dispatch {
             return;
         }
 
+        if diagnoser.diagnosis.get("open_work_order", "") != "" {
+            report {
+                "status": "duplicate_suppressed",
+                "sensor_id": self.sensor_id,
+                "open_work_order": diagnoser.diagnosis.get("open_work_order")
+            };
+            return;
+        }
+
         dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
+        here spawn MarkWorkOrder(self.sensor_id, dispatcher.work_order_data["id"]);
         delivery = automation_runtime.deliver_work_order(dispatcher.work_order_data);
         report {
             "sensor_id": self.sensor_id,

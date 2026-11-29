@@ -1,5 +1,8 @@
 """
 autonode — Core module
+
+Rule-based sensor-dropout triage on a SIMULATED warehouse graph.
+No machine learning or LLM is used anywhere in this pipeline.
 """
 
 import time;
@@ -26,6 +29,7 @@ node Router {
     has load: int = 0;
     has x: float = 0.0;
     has y: float = 0.0;
+    has base_load: int = -1;          # seeded load, snapshotted before a simulated change
 }
 
 node Sensor {
@@ -40,19 +44,47 @@ node Sensor {
     has battery: int = 100;
     has last_ping: float = 0.0;
     has location_desc: str = "";
+    # --- simulation bookkeeping (never read by the diagnosis rules) ---
+    has injected_fault: str = "";     # ground-truth label set by simulate_dropout
+    has base_battery: int = -1;       # seeded values, restored by reset_sensors
+    has base_rssi: int = 0;
+    has home_router: str = "";        # router before any simulated reroute
+    # --- workflow state ---
+    has open_work_order: str = "";    # id of the open work order, for deduplication
 }
 
-edge ZoneLink {}
-edge RouterLink {}
-edge MeshLink {
-    has rssi: int = -60;
-    has hop_count: int = 1;
-}
-edge SignalPath {
-    has rssi: int = -50;
-    has latency_ms: float = 10.0;
+# Fault types the simulator can inject. Ground truth per type:
+#   battery          -> BATTERY_DEAD          (work order)
+#   obstruction      -> PHYSICAL_OBSTRUCTION  (work order)
+#   router_overload  -> ROUTER_OVERLOAD       (self-heal by reroute)
+#   hardware         -> HARDWARE_FAULT        (work order)
+glob FAILURE_MODES: list = ["battery", "obstruction", "router_overload", "hardware"];
+
+# Rule thresholds (fixed, hand-chosen; not learned or calibrated).
+glob BATTERY_DEAD_PCT: int = 20;
+glob ROUTER_OVERLOAD_PCT: int = 85;
+glob WEAK_SIGNAL_DBM: int = -80;
+glob REROUTE_MAX_TARGET_LOAD: int = 70;
+
+"""SIMULATION ONLY: every sensor without an injected fault reports a heartbeat
+now. This stands in for real devices calling /walker/api_ingest."""
+walker simulate_healthy_pings {
+    has count: int = 0;
+
+    can start with Root entry { self.count = 0; visit [-->]; }
+    can go_on with Warehouse entry { visit [-->]; }
+    can go_zone with Zone entry { visit [-->]; }
+    can go_router with Router entry { visit [-->]; }
+
+    can ping with Sensor entry {
+        if here.injected_fault == "" {
+            here.last_ping = time.time();
+            self.count += 1;
+        }
+    }
 }
 
+"""Rule-based: flags sensors whose last heartbeat is older than the threshold."""
 walker HeartbeatMonitor {
     has alerts: list = [];
     has threshold_seconds: int = 60;
@@ -70,7 +102,7 @@ walker HeartbeatMonitor {
 
     can check with Sensor entry {
         self.stats["total"] += 1;
-        elapsed = 9999999999.0 - here.last_ping;
+        elapsed = time.time() - here.last_ping;
 
         if elapsed > self.threshold_seconds * 2 {
             here.status = "offline";
@@ -105,6 +137,7 @@ walker HeartbeatMonitor {
     }
 }
 
+"""Rule-based: lists every sensor that is not online after the heartbeat scan."""
 walker DeadZoneMapper {
     has target_sensor_id: str;
     has dead_zone: list = [];
@@ -142,12 +175,27 @@ walker DeadZoneMapper {
     }
 }
 
+"""Collects current load per router."""
+walker RouterSurvey {
+    has loads: dict = {};
+
+    can start with Root entry { self.loads = {}; visit [-->]; }
+    can go_on with Warehouse entry { visit [-->]; }
+    can go_zone with Zone entry { visit [-->]; }
+    can go_router with Router entry { self.loads[here.router_id] = here.load; }
+}
+
+"""Rule-based diagnosis. Rules are checked in order; the first match wins.
+There is no model and no computed confidence: the output names the rule that fired."""
 walker RootCauseAnalyzer {
     has target_sensor_id: str;
     has diagnosis: dict = {};
+    has router_loads: dict = {};
 
     can start with Root entry {
         self.diagnosis = {};
+        survey = here spawn RouterSurvey();
+        self.router_loads = survey.loads;
         visit [-->];
     }
 
@@ -157,17 +205,22 @@ walker RootCauseAnalyzer {
 
     can analyze with Sensor entry {
         if here.sensor_id == self.target_sensor_id {
+            router_load = self.router_loads.get(here.router, 0);
             cause = "HARDWARE_FAULT";
-            confidence = 0.60;
+            rule = "fallback: no other rule matched";
             action = "Inspect sensor hardware on-site";
 
-            if here.battery < 20 {
+            if here.battery < BATTERY_DEAD_PCT {
                 cause = "BATTERY_DEAD";
-                confidence = 0.97;
-                action = "Replace sensor battery immediately";
-            } elif here.rssi < -80 {
+                rule = f"battery < {BATTERY_DEAD_PCT}%";
+                action = "Replace sensor battery";
+            } elif router_load > ROUTER_OVERLOAD_PCT {
+                cause = "ROUTER_OVERLOAD";
+                rule = f"assigned router load > {ROUTER_OVERLOAD_PCT}%";
+                action = "Reroute sensor to a less-loaded router";
+            } elif here.rssi < WEAK_SIGNAL_DBM {
                 cause = "PHYSICAL_OBSTRUCTION";
-                confidence = 0.78;
+                rule = f"rssi < {WEAK_SIGNAL_DBM} dBm";
                 action = "Check for obstructions between sensor and router";
             }
 
@@ -177,19 +230,24 @@ walker RootCauseAnalyzer {
                 "zone": here.zone,
                 "location": here.location_desc,
                 "cause": cause,
-                "confidence": confidence,
+                "rule": rule,
+                "method": "rule-based (no model; no computed confidence)",
                 "recommended_action": action,
                 "router_id": here.router,
-                "router_load": 0,
+                "router_load": router_load,
                 "battery": here.battery,
-                "rssi": here.rssi
+                "rssi": here.rssi,
+                "open_work_order": here.open_work_order
             };
         }
     }
 }
 
+"""SIMULATED self-heal: reassigns the sensor to another router (updates the
+sensor's router field and router loads; no real network is touched)."""
 walker ReroutingAgent {
     has target_sensor_id: str;
+    has new_router: str = "";
     has success: bool = False;
     has reroute_details: dict = {};
 
@@ -202,23 +260,35 @@ walker ReroutingAgent {
     can go_on with Warehouse entry { visit [-->]; }
     can go_zone with Zone entry { visit [-->]; }
 
-    can find_route with Router entry {
-        for s in [-->] {
-            if s.sensor_id == self.target_sensor_id {
-                here.load += 5;
-                s.status = "degraded";
-                s.rssi = -70;
-                self.success = True;
-                self.reroute_details = {
-                    "sensor_id": self.target_sensor_id,
-                    "new_router": here.router_id,
-                    "new_rssi": -70
-                };
-            }
+    can go_router with Router entry {
+        if here.router_id == self.new_router {
+            if here.base_load < 0 { here.base_load = here.load; }
+            here.load += 5;
+        }
+        visit [-->];
+    }
+
+    can apply with Sensor entry {
+        if here.sensor_id == self.target_sensor_id and self.new_router != "" {
+            old_router = here.router;
+            if here.home_router == "" { here.home_router = old_router; }
+            here.router = self.new_router;
+            here.injected_fault = "";
+            here.last_ping = time.time();
+            here.status = "online";
+            self.success = True;
+            self.reroute_details = {
+                "sensor_id": here.sensor_id,
+                "old_router": old_router,
+                "new_router": self.new_router,
+                "note": "simulated reassignment"
+            };
         }
     }
 }
 
+"""Builds a structured work order from a diagnosis (template, no model).
+work_order_data structure ported from the `anish` branch (Anish Nandamuri)."""
 walker DispatchAgent {
     has diagnosis: dict = {};
     has webhook_url: str = "";
@@ -226,13 +296,11 @@ walker DispatchAgent {
     has work_order_data: dict = {};
     has order_sent: bool = False;
 
-    # work_order_data structure ported from the `anish` branch (Anish Nandamuri);
-    # server.jac:api_dispatch reads it.
     can start with Root entry {
         diag = self.diagnosis;
         urgency = "CRITICAL" if diag.get("cause") in ["BATTERY_DEAD", "HARDWARE_FAULT"] else "HIGH";
         created_at = time.time();
-        work_order_id = "WO-" + str(int(created_at * 1000));
+        work_order_id = "WO-" + str(int(created_at * 1000)) + "-" + diag.get("sensor_id", "unknown");
 
         self.work_order = (
             "========================================\n"
@@ -243,7 +311,7 @@ walker DispatchAgent {
             f"Zone:     {diag.get('zone', 'N/A')}\n"
             f"Location: {diag.get('location', 'N/A')}\n"
             f"Router:   {diag.get('router_id', 'N/A')}\n"
-            f"Failure:  {diag.get('cause', 'UNKNOWN')}\n"
+            f"Failure:  {diag.get('cause', 'UNKNOWN')} (rule: {diag.get('rule', 'n/a')})\n"
             f"Action:   {diag.get('recommended_action', 'Inspect sensor.')}\n"
             "========================================"
         );
@@ -256,11 +324,13 @@ walker DispatchAgent {
             "location": diag.get("location", "unknown"),
             "router_id": diag.get("router_id", "unknown"),
             "cause": diag.get("cause", "UNKNOWN"),
+            "rule": diag.get("rule", ""),
             "recommended_action": diag.get("recommended_action", "Inspect sensor."),
             "urgency": urgency,
             "created_at": created_at,
             "order_sent": False,
-            "channel_status": {}
+            "channel_status": {},
+            "text": self.work_order
         };
 
         report {
@@ -272,6 +342,26 @@ walker DispatchAgent {
     }
 }
 
+"""Records the open work order on the sensor so the pipeline won't open a second one."""
+walker MarkWorkOrder {
+    has target_sensor_id: str;
+    has work_order_id: str = "";
+
+    can start with Root entry { visit [-->]; }
+    can go_on with Warehouse entry { visit [-->]; }
+    can go_zone with Zone entry { visit [-->]; }
+    can go_router with Router entry { visit [-->]; }
+
+    can mark with Sensor entry {
+        if here.sensor_id == self.target_sensor_id {
+            here.open_work_order = self.work_order_id;
+        }
+    }
+}
+
+"""Pipeline: (simulated pings) -> heartbeat -> dead-zone map -> diagnosis ->
+reroute if ROUTER_OVERLOAD and an alternate router exists -> otherwise ONE work
+order per sensor (duplicates suppressed while a work order is open)."""
 walker run_pipeline {
     has webhook_url: str = "";
     has results: dict = {};
@@ -279,33 +369,67 @@ walker run_pipeline {
     can start with Root entry {
         results = {
             "alerts": [],
+            "dead_zone": {},
             "diagnoses": [],
             "reroutes": [],
+            "reroute_failures": [],
             "work_orders": [],
+            "suppressed_duplicates": [],
             "stats": {}
         };
 
+        here spawn simulate_healthy_pings();
         monitor = here spawn HeartbeatMonitor();
         results["alerts"] = monitor.alerts;
         results["stats"] = monitor.stats;
 
-        for alert in monitor.alerts {
-            if alert["severity"] in ["warning", "critical"] {
-                sid = alert["sensor_id"];
-                diagnoser = here spawn RootCauseAnalyzer(sid);
-                results["diagnoses"].append(diagnoser.diagnosis);
+        if len(monitor.alerts) > 0 {
+            mapper = here spawn DeadZoneMapper(monitor.alerts[0]["sensor_id"]);
+            results["dead_zone"] = mapper.affected_area;
+        }
 
-                auto_fixable = ["ROUTER_OVERLOAD", "NETWORK_CONGESTION"];
-                if diagnoser.diagnosis.get("cause") in auto_fixable {
-                    rerouter = here spawn ReroutingAgent(sid);
-                    results["reroutes"].append(rerouter.reroute_details);
-                    if not rerouter.success {
-                        dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
-                        results["work_orders"].append(dispatcher.work_order);
+        for alert in monitor.alerts {
+            sid = alert["sensor_id"];
+            diagnoser = here spawn RootCauseAnalyzer(sid);
+            diag = diagnoser.diagnosis;
+            results["diagnoses"].append(diag);
+            healed = False;
+
+            if diag.get("cause") == "ROUTER_OVERLOAD" {
+                survey = here spawn RouterSurvey();
+                best = "";
+                best_load = 101;
+                for rid in survey.loads {
+                    if rid != diag.get("router_id") and survey.loads[rid] < best_load {
+                        best = rid;
+                        best_load = survey.loads[rid];
                     }
+                }
+                if best != "" and best_load < REROUTE_MAX_TARGET_LOAD {
+                    rerouter = here spawn ReroutingAgent(sid, best);
+                    if rerouter.success {
+                        results["reroutes"].append(rerouter.reroute_details);
+                        healed = True;
+                    }
+                }
+                if not healed {
+                    results["reroute_failures"].append({
+                        "sensor_id": sid,
+                        "reason": f"no alternate router below {REROUTE_MAX_TARGET_LOAD}% load"
+                    });
+                }
+            }
+
+            if not healed {
+                if diag.get("open_work_order", "") != "" {
+                    results["suppressed_duplicates"].append({
+                        "sensor_id": sid,
+                        "open_work_order": diag.get("open_work_order")
+                    });
                 } else {
-                    dispatcher = here spawn DispatchAgent(diagnoser.diagnosis);
-                    results["work_orders"].append(dispatcher.work_order);
+                    dispatcher = here spawn DispatchAgent(diag);
+                    results["work_orders"].append(dispatcher.work_order_data);
+                    here spawn MarkWorkOrder(sid, dispatcher.work_order_data["id"]);
                 }
             }
         }
@@ -315,38 +439,72 @@ walker run_pipeline {
     }
 }
 
+"""SIMULATION ONLY: injects a labeled fault into one sensor."""
 walker simulate_dropout {
     has target_sensor_id: str;
+    has failure_mode: str = "obstruction";
     has done: bool = False;
 
     can start with Root entry { visit [-->]; }
     can go_on with Warehouse entry { visit [-->]; }
     can go_zone with Zone entry { visit [-->]; }
-    can go_router with Router entry { visit [-->]; }
+
+    can go_router with Router entry {
+        if self.failure_mode == "router_overload" {
+            for s in [-->] {
+                if s.sensor_id == self.target_sensor_id {
+                    if here.base_load < 0 { here.base_load = here.load; }
+                    here.load = 95;
+                }
+            }
+        }
+        visit [-->];
+    }
 
     can trigger with Sensor entry {
         if here.sensor_id == self.target_sensor_id {
-            here.last_ping = 1000.0;
-            here.rssi = -95;
+            now = time.time();
+            if here.base_battery < 0 { here.base_battery = here.battery; }
+            if here.base_rssi == 0 { here.base_rssi = here.rssi; }
+            here.injected_fault = self.failure_mode;
+
+            if self.failure_mode == "battery" {
+                here.battery = 8;
+                here.last_ping = now - 600.0;
+            } elif self.failure_mode == "router_overload" {
+                here.last_ping = now - 90.0;     # intermittent: degraded, not fully offline
+            } elif self.failure_mode == "hardware" {
+                here.last_ping = now - 600.0;    # battery and signal look normal
+            } else {
+                here.rssi = -95;
+                here.last_ping = now - 600.0;
+            }
             self.done = True;
         }
     }
 }
 
+"""Restores every sensor and router to its seeded state."""
 walker reset_sensors {
     has count: int = 0;
 
     can start with Root entry { self.count = 0; visit [-->]; }
     can go_on with Warehouse entry { visit [-->]; }
     can go_zone with Zone entry { visit [-->]; }
-    can go_router with Router entry { visit [-->]; }
+
+    can go_router with Router entry {
+        if here.base_load >= 0 { here.load = here.base_load; }
+        visit [-->];
+    }
 
     can reset with Sensor entry {
-        here.last_ping = 9999999999.0;
+        here.last_ping = time.time();
         here.status = "online";
-        if here.rssi < -60 {
-            here.rssi = -55;
-        }
+        if here.base_battery >= 0 { here.battery = here.base_battery; }
+        if here.base_rssi != 0 { here.rssi = here.base_rssi; }
+        if here.home_router != "" { here.router = here.home_router; }
+        here.injected_fault = "";
+        here.open_work_order = "";
         self.count += 1;
     }
 }
@@ -394,18 +552,9 @@ walker get_graph_state {
             "rssi": here.rssi,
             "battery": here.battery,
             "last_ping": here.last_ping,
-            "location_desc": here.location_desc
+            "location_desc": here.location_desc,
+            "injected_fault": here.injected_fault,
+            "open_work_order": here.open_work_order
         });
     }
 }
-
-walker debug_root {
-    can start with entry {
-        neighbors = [-->];
-        print(f"Root has {len(neighbors)} neighbors");
-        for n in neighbors {
-            print(f"  neighbor: {n}");
-        }
-    }
-}
-

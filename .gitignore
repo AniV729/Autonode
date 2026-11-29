@@ -48,3 +48,4 @@ git_*.txt
 *.db-wal
 tests/smoke_server.log
 eval/server.log
+tests/*.log
