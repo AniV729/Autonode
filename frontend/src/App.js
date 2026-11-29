@@ -130,7 +130,7 @@ function RouterNode({ router }) {
   );
 }
 
-export default function autonode() {
+export default function Autonode() {
   const [sensors, setSensors]           = useState(INITIAL_SENSORS);
   const [routers, setRouters]           = useState(ROUTERS_FALLBACK);
   const [selected, setSelected]         = useState(null);
