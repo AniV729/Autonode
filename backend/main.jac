@@ -273,9 +273,15 @@ walker ReroutingAgent {
             old_router = here.router;
             if here.home_router == "" { here.home_router = old_router; }
             here.router = self.new_router;
-            here.injected_fault = "";
-            here.last_ping = time.time();
-            here.status = "online";
+            # World model (simulation): a new router only cures congestion. A
+            # sensor that is really obstructed / out of battery / broken stays
+            # silent, so the next pipeline run re-detects it and escalates.
+            cured = here.injected_fault == "router_overload";
+            if cured {
+                here.injected_fault = "";
+                here.last_ping = time.time();
+                here.status = "online";
+            }
             self.success = True;
             self.reroute_details = {
                 "sensor_id": here.sensor_id,

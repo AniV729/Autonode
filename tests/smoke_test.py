@@ -98,7 +98,7 @@ def main() -> int:
     base = args.url
     if not base:
         proc = start_server(args.port, ROOT / "tests" / "smoke_server.log", fresh=True)
-        base = f"http://localhost:{args.port}"
+        base = f"http://127.0.0.1:{args.port}"
     ok = 0
     try:
         for ep, body in ENDPOINTS:
