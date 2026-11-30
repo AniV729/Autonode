@@ -31,7 +31,8 @@ if [ "$MODE" = "--smoke" ]; then exec "$BIN/python" "$ROOT/tests/smoke_test.py";
 
 if [ "$MODE" != "--backend-only" ]; then
   command -v npm >/dev/null || { echo "Missing npm (Node.js 18+ required)"; exit 1; }
-  if [ ! -d "$FRONTEND/node_modules/.bin" ]; then
+  # check the real binary, not just a (possibly empty) leftover folder
+  if [ ! -e "$FRONTEND/node_modules/.bin/react-scripts" ]; then
     echo "[setup] npm ci (frontend, from package-lock.json)"
     (cd "$FRONTEND" && npm ci --no-audit --no-fund --loglevel=error)
   fi
