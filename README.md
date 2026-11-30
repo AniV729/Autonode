@@ -1,55 +1,25 @@
-# autonode: rule-based triage for silent sensor dropouts (simulated)
+# autonode
 
-![status](https://img.shields.io/badge/data-simulated-f59e0b?style=flat-square) ![logic](https://img.shields.io/badge/logic-rule--based-64748b?style=flat-square) ![Jac](https://img.shields.io/badge/backend-Jac%200.11.2-38bdf8?style=flat-square) ![React](https://img.shields.io/badge/frontend-React%2019-61dafb?style=flat-square)
+Rule-based triage for silent sensor dropouts in warehouses.
 
-## Post-hackathon work (Nov 2026)
+🥉 **3rd place, Velric x The Foundry Hackathon**
 
-The hackathon build (Feb 2026) didn't run from a clean clone, and it showed invented numbers (fixed "confidence" scores, a "$ savings" counter, a scripted self-heal). I audited it ([AUDIT.md](AUDIT.md)) and shipped focused, smoke-tested PRs. As a result it installs with one command, every UI and API output is real pipeline output, and an evaluation harness measures the pipeline on labeled, simulated faults.
+![data](https://img.shields.io/badge/data-simulated-f59e0b?style=flat-square) ![logic](https://img.shields.io/badge/logic-rule--based-64748b?style=flat-square) ![Jac](https://img.shields.io/badge/backend-Jac%200.11.2-38bdf8?style=flat-square) ![React](https://img.shields.io/badge/frontend-React%2019-61dafb?style=flat-square)
 
-| PR | What changed |
-|---|---|
-| [#3](https://github.com/AniV729/Autonode/pull/3) | Repo hygiene (37,726 → 36 tracked files); restored Anish Nandamuri's missing backend modules; pinned jaclang 0.11.2 |
-| [#4](https://github.com/AniV729/Autonode/pull/4) | One-command setup (`run.ps1` / `run.sh`); fixed a frontend compile error |
-| [#5](https://github.com/AniV729/Autonode/pull/5) | Fixed the hardcoded clock and duplicate work orders; removed fabricated confidence and savings; UI shows only backend output; self-heal made reachable |
-| [#6](https://github.com/AniV729/Autonode/pull/6) | Evaluation harness, plus a reroute bug it exposed |
-| [#7](https://github.com/AniV729/Autonode/pull/7) | Docs: this README, [CHANGES.md](CHANGES.md) |
+## The problem
 
-Follow-up fix: [#8](https://github.com/AniV729/Autonode/pull/8). Setup skipped the frontend install in older checkouts, and tests left faults in the shared graph.
+Warehouses rely on wireless sensors: cold-storage temperature, gas detectors, vibration monitors, asset trackers. When one silently stops reporting, nobody notices until something goes wrong, like a spoiled cold-chain lot or a missed gas reading. Even then, someone has to work out *why* it went quiet (dead battery, something blocking the signal, an overloaded router, broken hardware) before deciding whether to send a technician. That's slow, manual, and leads to site visits that weren't needed.
 
-**Key results** (every number with its command: [CHANGES.md](CHANGES.md); full eval: [eval/results.md](eval/results.md)):
+## What autonode does
 
-| Metric | Hackathon version | Now |
-|---|---|---|
-| Setup from a clean clone | 10 commands, fails at step 6 | 1 command (setup 69 s) |
-| API endpoints working | 0/11 | 11/11 |
-| Healthy sensors flagged offline right after setup | 24/24 | 0/24 |
-| Work orders for one fault over two pipeline runs | 2 | 1 |
-| Regression checks for the audited bugs | 0/7 | 7/7 |
-| Detection of injected faults *(simulated)* | not measured | 288/288 |
-| False alarms on healthy sensors *(simulated)* | not measured | 0/72 controls · 0/6,624 during trials |
-| Duplicate work orders on re-run *(simulated)* | not measured | 0/216 |
-| Self-healed by reroute / work orders *(simulated)* | 0 possible | 72 / 216 |
-| Latency, inject + full pipeline (one laptop) | not measured | p50 56 ms · p95 100 ms |
+autonode models a warehouse as a graph (4 zones, 4 routers, 24 sensors) and runs a triage pipeline over it:
 
-Single-fault diagnosis matches the injected cause in 288/288 trials, but that's by construction: the same team wrote the simulator and the rules. When an obstruction and a router overload hit the same router, the ordered rules misdiagnose the obstruction (3/6 fault instances), and the pipeline escalates it one cycle later.
+1. **Detect** sensors that have missed their heartbeat.
+2. **Diagnose** the likely cause from battery level, signal strength and router load.
+3. **Self-heal** network problems by moving the sensor to a less-loaded router,
+4. **or open one work order** for anything that needs a person, never a duplicate for the same sensor.
 
-### Limitations & what a real product would need
-
-This is a prototype of a real workflow, not a product. A real deployment would need:
-
-- **Device connectivity:** no real protocols are supported (MQTT, LoRaWAN, vendor cloud APIs). Healthy heartbeats are simulated, and `api_ingest` is a bare HTTP stub.
-- **Authentication and tenancy:** any client that can reach the server can call every endpoint. There's one hardcoded site, with no users, roles or customers.
-- **Durable state:** work orders and counters are in memory (lost on restart), and there's no acknowledge/close lifecycle or audit trail.
-- **Validated thresholds:** 20 % battery, 85 % router load, −80 dBm, 60/120 s and 70 % are guesses, not fitted to data, and ordered rules can mask a second fault.
-- **Real faults:** every result above comes from injected, simulated faults. Next steps would be replaying real telemetry, labeling real incidents, and measuring detection delay and false alarms on them.
-- **A mainstream stack** for integrations and hiring. Jac is a niche hackathon framework.
-
-## Problem
-
-Silent sensor dropouts in warehouses (e.g. cold chain) create blind spots; manual diagnosis causes slow response and unnecessary site visits. autonode is a RULE-BASED triage workflow on SIMULATED, labeled faults: detect missed heartbeats -> classify likely cause -> self-heal via rerouting, or open ONE deduplicated work order.
-
-**What it is:** a Jac graph model of one warehouse (4 zones, 4 routers, 24 sensors) and a pipeline of graph walkers that triage dropouts. The React dashboard shows the pipeline's real output, plus an evaluation harness that measures it.
-**What it is not:** it is not deployed, has no real sensors or users, and uses no machine learning or LLM. Every number below comes from simulated faults.
+A live dashboard shows the warehouse map, each pipeline step as it happens, and open work orders. Sensor faults are simulated, so you can trigger any failure type on any sensor and watch how the pipeline responds.
 
 ## How the pipeline works
 
