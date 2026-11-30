@@ -76,39 +76,34 @@ Try **Router overload** to see a self-heal, and **Dead battery** or **Obstructio
 
 ## API
 
-All endpoints are `POST /walker/<name>` with a JSON body. Responses look like `{"ok": true, "data": {"reports": [...]}}`, and the endpoint's own summary is the **last** report. Jac returns HTTP 200 even when a walker fails, so check `data.error`.
+Every endpoint is `POST /walker/<name>` with a JSON body. Responses look like `{"ok": true, "data": {"reports": [...]}}`, and the endpoint's own result is the **last** item in `reports`. Errors come back in `data.error`.
 
-| Endpoint | Body (defaults) | Purpose |
+| Endpoint | Body (defaults) | What it does |
 |---|---|---|
-| `api_setup` | `{}` | build the simulated warehouse graph (no-op if it exists) |
-| `api_state` | `{}` | zones, routers, sensors (incl. `injected_fault` label and `open_work_order`) |
-| `api_simulate_dropout` | `{"sensor_id": "SEN-042", "failure_mode": "obstruction", "auto_run": true}` | inject a labeled fault (`battery`, `obstruction`, `router_overload`, `hardware`); runs the pipeline if `auto_run` |
-| `api_run_pipeline` | `{"source": "manual"}` | heartbeat → dead-zone map → diagnosis → reroute or work order |
+| `api_setup` | `{}` | build the warehouse graph (no-op if it already exists) |
+| `api_state` | `{}` | zones, routers and sensors with their current status |
+| `api_simulate_dropout` | `{"sensor_id": "SEN-042", "failure_mode": "obstruction", "auto_run": true}` | inject a fault (`battery`, `obstruction`, `router_overload`, `hardware`) and run the pipeline |
+| `api_run_pipeline` | `{}` | detect → diagnose → reroute or open a work order |
 | `api_heartbeat` | `{}` | heartbeat scan only |
-| `api_ingest` | `{"sensor_id", "battery", "rssi", "status", "last_ping", "auto_run": true}` | record a real device heartbeat (clears simulated fault; closes the work order if healthy) |
-| `api_diagnose` | `{"sensor_id": "SEN-042"}` | diagnosis for one sensor |
-| `api_dispatch` | `{"sensor_id": "SEN-042"}` | open a work order manually (also deduplicated) |
-| `api_business_metrics` | `{}` | counters: events, incidents, reroutes, work orders, duplicates suppressed |
-| `api_notification_health` | `{}` | whether Slack / SMTP env vars are set |
-| `api_reset` | `{"reset_metrics": false}` | restore all sensors and routers to seeded values |
+| `api_ingest` | `{"sensor_id", "battery", "rssi", "status", "last_ping", "auto_run": true}` | record a heartbeat from a device |
+| `api_diagnose` | `{"sensor_id": "SEN-042"}` | diagnose one sensor |
+| `api_dispatch` | `{"sensor_id": "SEN-042"}` | open a work order manually (skipped if one is already open) |
+| `api_business_metrics` | `{}` | counts of events, incidents, reroutes, work orders, skipped duplicates |
+| `api_notification_health` | `{}` | whether Slack / email alerts are configured |
+| `api_reset` | `{"reset_metrics": false}` | restore every sensor and router |
 
-Optional notification settings are in `backend/.env.example`. They're read from the process environment.
+To send work orders to Slack or email, set the variables listed in `backend/.env.example` in your environment.
 
-## Results
+## Testing
 
-From `python eval/run_eval.py --repeats 3` at commit `6eb09831` (full report: [eval/results.md](eval/results.md)). **All faults are simulated.**
+```powershell
+.\run.ps1 -Smoke                                        # calls every API endpoint
+backend\.venv\Scripts\python tests\regression_test.py   # pipeline behavior checks
+backend\.venv\Scripts\python eval\run_eval.py           # runs simulated faults on every sensor -> eval\results.md
+cd frontend; npx react-scripts test --watchAll=false    # dashboard tests
+```
 
-| Metric (simulated, labeled faults) | Result |
-|---|---|
-| Detected: injected sensor raised an alert | 288/288 trials (24/24 sensors) |
-| Diagnosis matches injected cause, single faults | 288/288 *(expected by construction; see note)* |
-| Self-healed by reroute / work orders opened | 72 / 216 |
-| Duplicate work orders when the pipeline re-runs on an open fault | 0 across 216 |
-| False alarms on healthy sensors | 0 / 72 sensor-checks (controls) · 0 / 6,624 (during fault trials) |
-| Multi-fault: obstruction + router overload on the same router (M1) | diagnosis 3/6; the masked fault is escalated one run later |
-| Latency, inject + full pipeline (local HTTP round trip) | p50 56 ms · p95 100 ms (one laptop; varied 22–56 ms p50 across runs) |
-
-**Note.** The same people wrote the simulator and the rules, so 100% single-fault agreement shows the two are consistent, not that the rules work on real failures. The multi-fault rows are more informative. Before/after numbers for the hackathon version are in [CHANGES.md](CHANGES.md).
+On macOS/Linux, use `./run.sh --smoke` and `backend/.venv/bin/python`. Stop the app before running these, because they rebuild the saved graph.
 
 ## Technical limitations
 
