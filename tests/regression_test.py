@@ -95,7 +95,10 @@ def main() -> int:
             return causes == ["BATTERY_DEAD"], f"diagnoses={causes}"
         check("R7 diagnosis follows telemetry (battery fault)", r7)
     finally:
-        stop(proc)
+        try:  # leave the shared graph clean for the app
+            reports(base, "api_reset", {"reset_metrics": True})
+        finally:
+            stop(proc)
     print(f"\nREGRESSION: {sum(results)}/{len(results)} checks pass")
     return 0 if all(results) else 1
 

@@ -153,7 +153,10 @@ def main() -> int:
                 multis.append({"repeat": r, "scenario": name, "latency_ms": ms, **first,
                                "second_run_work_orders": second["work_orders_total"]})
     finally:
-        stop(proc)
+        try:  # leave the shared graph clean for the app
+            api.last("api_reset", {"reset_metrics": True})
+        finally:
+            stop(proc)
 
     out = {"commit": commit, "date": dt.datetime.now().isoformat(timespec="seconds"),
            "repeats": args.repeats, "controls": controls, "singles": singles, "multi": multis}

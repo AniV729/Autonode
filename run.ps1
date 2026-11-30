@@ -35,7 +35,9 @@ if ($Smoke) {
 # --- frontend: exact versions from package-lock.json ---
 if (-not $BackendOnly) {
     Need npm "Install Node.js 18+ from nodejs.org"
-    if (-not (Test-Path (Join-Path $Frontend "node_modules\.bin"))) {
+    # Check the actual binary: a leftover node_modules folder (e.g. empty dirs
+    # after node_modules was untracked) must not skip the install.
+    if (-not (Test-Path (Join-Path $Frontend "node_modules\.bin\react-scripts.cmd"))) {
         Write-Host "[setup] npm ci (frontend, from package-lock.json)"
         Push-Location $Frontend; try { & npm ci --no-audit --no-fund --loglevel=error; if ($LASTEXITCODE -ne 0) { throw "npm ci failed" } } finally { Pop-Location }
     }

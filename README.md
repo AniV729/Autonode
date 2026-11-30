@@ -58,7 +58,7 @@ The backend runs at `http://localhost:8000` and the dashboard at `http://localho
 | `backend/.venv/Scripts/python eval/run_eval.py` | full evaluation → `eval/results.md` |
 | `cd frontend && npx react-scripts test --watchAll=false` | frontend tests |
 
-(On macOS/Linux use `backend/.venv/bin/python`.)
+(On macOS/Linux use `backend/.venv/bin/python`.) Stop the app before running the test and eval scripts. They rebuild the saved graph in `backend/.jac/data` and reset it when they finish.
 
 ## API
 
