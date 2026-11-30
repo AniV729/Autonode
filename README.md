@@ -21,33 +21,32 @@ autonode models a warehouse as a graph (4 zones, 4 routers, 24 sensors) and runs
 
 A live dashboard shows the warehouse map, each pipeline step as it happens, and open work orders. Sensor faults are simulated, so you can trigger any failure type on any sensor and watch how the pipeline responds.
 
-## How the pipeline works
+## How it works
 
 ```mermaid
 flowchart LR
-    INJ["simulate_dropout<br/>(labeled fault: battery / obstruction /<br/>router_overload / hardware)"] --> HB
-    PING["simulate_healthy_pings<br/>(stand-in for device heartbeats)"] --> HB
-    ING["api_ingest<br/>(real device heartbeat)"] --> HB
-    HB["HeartbeatMonitor<br/>last ping > 60 s: degraded<br/>> 120 s: offline"] -->|alerts| DZ["DeadZoneMapper<br/>list non-online sensors"]
-    HB -->|each alert| RCA["RootCauseAnalyzer<br/>ordered rules, first match wins"]
-    RCA -->|ROUTER_OVERLOAD| RR{"another router<br/>below 70% load?"}
-    RR -->|yes| HEAL["ReroutingAgent<br/>reassign sensor (simulated)<br/>= self-healed, no work order"]
+    SIM["Simulated fault<br/>(battery / obstruction /<br/>router overload / hardware)"] --> HB
+    DEV["Device heartbeats<br/>(simulated, or real via api_ingest)"] --> HB
+    HB["HeartbeatMonitor<br/>no ping for 60 s: degraded<br/>120 s: offline"] -->|alerts| DZ["DeadZoneMapper<br/>which sensors are down"]
+    HB -->|each alert| RCA["RootCauseAnalyzer<br/>ordered rules"]
+    RCA -->|router overload| RR{"another router<br/>under 70% load?"}
+    RR -->|yes| HEAL["ReroutingAgent<br/>move sensor: self-healed"]
     RR -->|no| OPEN
-    RCA -->|BATTERY_DEAD / PHYSICAL_OBSTRUCTION /<br/>HARDWARE_FAULT| OPEN{"work order already<br/>open for this sensor?"}
-    OPEN -->|no| WO["DispatchAgent<br/>ONE work order<br/>(+ Slack/email if configured)"]
-    OPEN -->|yes| DUP["suppressed duplicate"]
+    RCA -->|battery / obstruction /<br/>hardware| OPEN{"work order already<br/>open for this sensor?"}
+    OPEN -->|no| WO["DispatchAgent<br/>open one work order<br/>(Slack/email if configured)"]
+    OPEN -->|yes| DUP["skip duplicate"]
 ```
 
-Diagnosis rules (`backend/main.jac`, `RootCauseAnalyzer`), checked in order with hand-chosen thresholds:
+Each component is a Jac walker that traverses the warehouse graph (`backend/main.jac`). The diagnosis checks these rules in order, and the first match wins:
 
 | # | Rule | Cause | Action |
 |---|---|---|---|
 | 1 | battery < 20 % | `BATTERY_DEAD` | work order |
-| 2 | assigned router load > 85 % | `ROUTER_OVERLOAD` | reroute to the least-loaded other router if it is < 70 %, else work order |
-| 3 | RSSI < −80 dBm | `PHYSICAL_OBSTRUCTION` | work order |
+| 2 | assigned router load > 85 % | `ROUTER_OVERLOAD` | reroute to the least-loaded other router if it's under 70 %, otherwise work order |
+| 3 | signal (RSSI) < −80 dBm | `PHYSICAL_OBSTRUCTION` | work order |
 | 4 | none of the above | `HARDWARE_FAULT` | work order |
 
-The diagnosis reports *which rule fired*. There is no confidence score. An earlier version showed fixed per-rule numbers presented as confidence, and these were removed.
+Every diagnosis says which rule fired, so the reasoning is always visible.
 
 ## Quickstart
 
