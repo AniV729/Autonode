@@ -34,7 +34,7 @@ def wo_count(summary):
 
 def main() -> int:
     proc = start_server(PORT, ROOT / "tests" / "regression_server.log", fresh=True)
-    base = f"http://localhost:{PORT}"
+    base = f"http://127.0.0.1:{PORT}"
     results = []
 
     def check(name, fn):
