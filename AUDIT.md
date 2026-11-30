@@ -1,5 +1,7 @@
 # Autonode Audit (Step 1, nothing changed yet)
 
+> **Correction (after the audit):** the endpoint baseline below ("1/12") came from a partial probe. Measured later with `tests/smoke_test.py`: **0/11** endpoints on original `main` (server fails to import), **4/11** with the missing modules restored and no syntax fix. See [CHANGES.md](CHANGES.md) for all before/after numbers and the fixes that shipped.
+
 Audited commit: `ed769f18` on `main`, 2026-11-29. Machine: Windows 11, Python 3.13.1, Node 24.13.1.
 All runs were done in a fresh clone at `C:\Users\aniru\autonode_audit\clean`, never in the working repo.
 

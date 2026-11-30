@@ -1,161 +1,137 @@
+# autonode: rule-based triage for silent sensor dropouts (simulated)
 
-# autonode — AI Dead Zone Hunter
+![status](https://img.shields.io/badge/data-simulated-f59e0b?style=flat-square) ![logic](https://img.shields.io/badge/logic-rule--based-64748b?style=flat-square) ![Jac](https://img.shields.io/badge/backend-Jac%200.11.2-38bdf8?style=flat-square) ![React](https://img.shields.io/badge/frontend-React%2019-61dafb?style=flat-square)
 
-> Industrial IoT mesh network monitoring with autonomous AI agents built on Jac / Jaseci
+## Problem
 
-![autonode Dashboard](https://img.shields.io/badge/status-live-22c55e?style=flat-square) ![Jac](https://img.shields.io/badge/backend-Jac%200.11.2-38bdf8?style=flat-square) ![React](https://img.shields.io/badge/frontend-React-61dafb?style=flat-square)
+Silent sensor dropouts in warehouses (e.g. cold chain) create blind spots; manual diagnosis causes slow response and unnecessary site visits. autonode is a RULE-BASED triage workflow on SIMULATED, labeled faults: detect missed heartbeats -> classify likely cause -> self-heal via rerouting, or open ONE deduplicated work order.
 
----
+**What it is:** a Jac graph model of one warehouse (4 zones, 4 routers, 24 sensors) and a pipeline of graph walkers that triage dropouts. The React dashboard shows the pipeline's real output, plus an evaluation harness that measures it.
+**What it is not:** it is not deployed, has no real sensors or users, and uses no machine learning or LLM. Every number below comes from simulated faults.
 
-## What It Does
+## How the pipeline works
 
-autonode is a real-time IoT sensor monitoring platform that uses **autonomous AI agents** to detect, diagnose, and respond to sensor failures in an industrial warehouse — automatically, without human intervention.
+```mermaid
+flowchart LR
+    INJ["simulate_dropout<br/>(labeled fault: battery / obstruction /<br/>router_overload / hardware)"] --> HB
+    PING["simulate_healthy_pings<br/>(stand-in for device heartbeats)"] --> HB
+    ING["api_ingest<br/>(real device heartbeat)"] --> HB
+    HB["HeartbeatMonitor<br/>last ping > 60 s: degraded<br/>> 120 s: offline"] -->|alerts| DZ["DeadZoneMapper<br/>list non-online sensors"]
+    HB -->|each alert| RCA["RootCauseAnalyzer<br/>ordered rules, first match wins"]
+    RCA -->|ROUTER_OVERLOAD| RR{"another router<br/>below 70% load?"}
+    RR -->|yes| HEAL["ReroutingAgent<br/>reassign sensor (simulated)<br/>= self-healed, no work order"]
+    RR -->|no| OPEN
+    RCA -->|BATTERY_DEAD / PHYSICAL_OBSTRUCTION /<br/>HARDWARE_FAULT| OPEN{"work order already<br/>open for this sensor?"}
+    OPEN -->|no| WO["DispatchAgent<br/>ONE work order<br/>(+ Slack/email if configured)"]
+    OPEN -->|yes| DUP["suppressed duplicate"]
+```
 
-When a sensor goes dark, a pipeline of 5 specialized agents fires:
+Diagnosis rules (`backend/main.jac`, `RootCauseAnalyzer`), checked in order with hand-chosen thresholds:
 
-| Agent | Role |
+| # | Rule | Cause | Action |
+|---|---|---|---|
+| 1 | battery < 20 % | `BATTERY_DEAD` | work order |
+| 2 | assigned router load > 85 % | `ROUTER_OVERLOAD` | reroute to the least-loaded other router if it is < 70 %, else work order |
+| 3 | RSSI < −80 dBm | `PHYSICAL_OBSTRUCTION` | work order |
+| 4 | none of the above | `HARDWARE_FAULT` | work order |
+
+The diagnosis reports *which rule fired*. There is no confidence score. An earlier version showed fixed per-rule numbers presented as confidence, and these were removed.
+
+## Quickstart
+
+Requirements: Python 3.11+ and Node.js 18+.
+
+```powershell
+.\run.ps1            # Windows: first run installs everything, then starts both servers
+```
+```bash
+./run.sh             # macOS / Linux / Git Bash
+```
+
+The backend runs at `http://localhost:8000` and the dashboard at `http://localhost:3000`. In the dashboard, pick a sensor and a fault type, then click **Simulate fault**.
+
+| Command | What it does |
 |---|---|
-| **HeartbeatMonitor** | Continuously scans all sensors for missed pings |
-| **DeadZoneMapper** | Maps the geographic spread of signal loss |
-| **RootCauseAnalyzer** | Diagnoses the failure (battery, obstruction, overload) |
-| **ReroutingAgent** | Attempts automatic mesh rerouting for self-healing |
-| **DispatchAgent** | Generates a work order if hardware intervention is needed |
+| `.\run.ps1 -SetupOnly` / `./run.sh --setup-only` | create `backend/.venv` (pinned `jaclang==0.11.2`) and `npm ci` |
+| `.\run.ps1 -Smoke` / `./run.sh --smoke` | call all 11 API endpoints against a fresh graph |
+| `backend/.venv/Scripts/python tests/regression_test.py` | 7 regression checks for the bugs listed in `CHANGES.md` |
+| `backend/.venv/Scripts/python eval/run_eval.py` | full evaluation → `eval/results.md` |
+| `cd frontend && npx react-scripts test --watchAll=false` | frontend tests |
 
----
+(On macOS/Linux use `backend/.venv/bin/python`.)
 
-## Architecture
+## API
 
-```
-┌─────────────────────────────────┐
-│  React Frontend (localhost:3000)│
-│  Live SVG warehouse map         │
-│  Real-time agent feed           │
-│  Work order display             │
-└────────────┬────────────────────┘
-             │ HTTP (REST)
-┌────────────▼────────────────────┐
-│  Jac Backend (localhost:8000)   │
-│  jac start server.jac           │
-│                                 │
-│  Graph: Warehouse               │
-│    └── Zone (x4)                │
-│          └── Router (x4)        │
-│                └── Sensor (x24) │
-└─────────────────────────────────┘
-```
+All endpoints are `POST /walker/<name>` with a JSON body. Responses look like `{"ok": true, "data": {"reports": [...]}}`, and the endpoint's own summary is the **last** report. Jac returns HTTP 200 even when a walker fails, so check `data.error`.
 
-The backend is built entirely in **Jac** — a graph-native AI programming language. The warehouse is modeled as a persistent node graph, and each agent is a walker that traverses the graph to detect and respond to anomalies.
+| Endpoint | Body (defaults) | Purpose |
+|---|---|---|
+| `api_setup` | `{}` | build the simulated warehouse graph (no-op if it exists) |
+| `api_state` | `{}` | zones, routers, sensors (incl. `injected_fault` label and `open_work_order`) |
+| `api_simulate_dropout` | `{"sensor_id": "SEN-042", "failure_mode": "obstruction", "auto_run": true}` | inject a labeled fault (`battery`, `obstruction`, `router_overload`, `hardware`); runs the pipeline if `auto_run` |
+| `api_run_pipeline` | `{"source": "manual"}` | heartbeat → dead-zone map → diagnosis → reroute or work order |
+| `api_heartbeat` | `{}` | heartbeat scan only |
+| `api_ingest` | `{"sensor_id", "battery", "rssi", "status", "last_ping", "auto_run": true}` | record a real device heartbeat (clears simulated fault; closes the work order if healthy) |
+| `api_diagnose` | `{"sensor_id": "SEN-042"}` | diagnosis for one sensor |
+| `api_dispatch` | `{"sensor_id": "SEN-042"}` | open a work order manually (also deduplicated) |
+| `api_business_metrics` | `{}` | counters: events, incidents, reroutes, work orders, duplicates suppressed |
+| `api_notification_health` | `{}` | whether Slack / SMTP env vars are set |
+| `api_reset` | `{"reset_metrics": false}` | restore all sensors and routers to seeded values |
 
----
+Optional notification settings are in `backend/.env.example`. They're read from the process environment.
 
-## Tech Stack
+## Results
 
-- **Backend**: [Jac 0.11.2](https://docs.jaseci.org) / Jaseci stack
-- **Frontend**: React 18, SVG-based live map
-- **API**: Auto-generated REST endpoints via `jac start`
-- **Sensor Graph**: 24 sensors, 4 routers, 4 zones
+From `python eval/run_eval.py --repeats 3` at commit `6eb09831` (full report: [eval/results.md](eval/results.md)). **All faults are simulated.**
 
----
-
-## Setup
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- `jaclang` and `jac-cloud` installed
-
-```bash
-pip install jaclang jac-cloud
-```
-
-### Backend
-
-```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate        # Windows
-source .venv/bin/activate     # Mac/Linux
-
-pip install jaclang jac-cloud
-jac create .
-jac start server.jac
-```
-
-Server runs at `http://localhost:8000`  
-Swagger docs at `http://localhost:8000/docs`
-
-### Frontend
-
-```bash
-cd ..   # back to project root
-npm install
-npm start
-```
-
-App runs at `http://localhost:3000`
-
----
-
-## API Endpoints
-
-All endpoints are `POST` with a JSON body.
-
-| Endpoint | Description |
+| Metric (simulated, labeled faults) | Result |
 |---|---|
-| `/walker/api_setup` | Initialize the warehouse graph |
-| `/walker/api_state` | Get full graph state (sensors, routers, zones) |
-| `/walker/api_heartbeat` | Run heartbeat scan |
-| `/walker/api_simulate_dropout` | Simulate sensor going offline `{"sensor_id": "SEN-042"}` |
-| `/walker/api_run_pipeline` | Run full 5-agent pipeline |
-| `/walker/api_diagnose` | Diagnose a specific sensor `{"sensor_id": "SEN-042"}` |
-| `/walker/api_reset` | Reset all sensors to online |
+| Detected: injected sensor raised an alert | 288/288 trials (24/24 sensors) |
+| Diagnosis matches injected cause, single faults | 288/288 *(expected by construction; see note)* |
+| Self-healed by reroute / work orders opened | 72 / 216 |
+| Duplicate work orders when the pipeline re-runs on an open fault | 0 across 216 |
+| False alarms on healthy sensors | 0 / 72 sensor-checks (controls) · 0 / 6,624 (during fault trials) |
+| Multi-fault: obstruction + router overload on the same router (M1) | diagnosis 3/6; the masked fault is escalated one run later |
+| Latency, inject + full pipeline (local HTTP round trip) | p50 56 ms · p95 100 ms (one laptop; varied 22–56 ms p50 across runs) |
 
----
+**Note.** The same people wrote the simulator and the rules, so 100% single-fault agreement shows the two are consistent, not that the rules work on real failures. The multi-fault rows are more informative. Before/after numbers for the hackathon version are in [CHANGES.md](CHANGES.md).
 
-## Demo Flow
+## Limitations
 
-1. Open `http://localhost:3000`
-2. Confirm **● LIVE JAC** badge in the header
-3. Click **▶ Simulate Dropout — SEN-042**
-4. Watch the agent feed fire in real time:
-   - SEN-042 turns **red** on the map
-   - Root cause diagnosed with confidence score
-   - Work order generated or self-heal attempted
-5. Click **↺ Reset All Sensors** to restore
+- **Simulated data only.** One synthetic warehouse, no real devices, no field validation.
+- **Circular evaluation.** The fault injector and the rules were written together, so single-fault agreement shows consistency, not accuracy on real failures. Multi-fault scenarios show where the rules break down.
+- **Rule-based.** Thresholds (20 %, 85 %, −80 dBm, 60/120 s, 70 %) are hand-picked, not learned or calibrated. Rules are checked in order, so one fault can mask another.
+- **Rerouting is a simulated reassignment.** It ignores geography and radio range: any router counts as an alternative.
+- **Healthy heartbeats are simulated** for every sensor without an injected fault. A real deployment would rely on `api_ingest`.
+- **In-memory counters** (`automation_runtime.py`) reset when the server restarts. Work orders are only sent if Slack/SMTP is configured.
+- `run.sh` was verified in Git Bash on Windows, not on macOS/Linux.
 
----
+## Future work
 
-## Project Structure
+- Replay real or public sensor telemetry (heartbeat gaps, RSSI, battery curves) instead of injected faults, and measure detection delay and false alarms on it.
+- Label a sample of real incidents and compare the rules against them; consider an optional LLM/ML classifier only once there is ground truth to evaluate it against.
+- Geography-aware rerouting (radio range, hop count) and a work-order lifecycle (acknowledge / close).
+- Persist work orders and metrics; CI that runs the smoke, regression and eval scripts.
+
+## Project structure
 
 ```
-autonode/
-├── backend/
-│   ├── main.jac          # Node/edge definitions + walker agents
-│   ├── server.jac        # REST API walker endpoints
-│   ├── mock_data.jac     # Graph seeder (legacy)
-│   ├── run.jac           # CLI demo runner
-│   └── jac.toml          # Project config
-├── src/
-│   ├── autonode.jsx  # Main React dashboard
-│   └── App.js
-└── README.md
+backend/
+  main.jac               graph nodes + pipeline walkers (rules, reroute, dedup, simulator)
+  server.jac             REST endpoints (walker:pub api_*)
+  automation_runtime.py  in-memory counters, work-order history   (Anish Nandamuri)
+  notify.py              Slack / SMTP work-order notifications    (Anish Nandamuri)
+  requirements.txt       jaclang==0.11.2
+frontend/src/App.js      React dashboard (map, pipeline feed, work orders)
+tests/                   smoke_test.py, regression_test.py
+eval/                    run_eval.py, results.md, results.json
+run.ps1, run.sh          one-command setup and run
+AUDIT.md, CHANGES.md     audit of the hackathon version; before/after evidence
 ```
 
----
+## Credits
 
-## Why Jac?
+Built at the Jaseci Hackathon (Feb 27–28, 2026) by **Anirudh (AniV729)**, **Anish Nandamuri**, and **Pedro Almeida**. See [AUTHORSHIP.md](AUTHORSHIP.md) for git-level contribution facts.
+`automation_runtime.py`, `notify.py`, and the work-order data structure were written by Anish Nandamuri on the `anish` branch and restored to `main` in #3.
 
-Jac's **object-spatial programming** model is a natural fit for IoT mesh networks:
-
-- The warehouse **is** a graph — sensors, routers, and zones are nodes
-- Agents **are** walkers — they traverse the graph to find and fix problems
-- The graph **persists** across API calls — state lives in the graph, not a database
-- Walkers automatically become **REST endpoints** via `jac start`
-
-This means the entire backend — data model, business logic, and API — is expressed in one language with zero boilerplate.
-
----
-
-## Team
-
-Built for the Jaseci Hackathon 2026.
+No license has been chosen yet. That needs agreement from all three contributors.
