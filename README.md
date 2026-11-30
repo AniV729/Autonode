@@ -48,28 +48,31 @@ Each component is a Jac walker that traverses the warehouse graph (`backend/main
 
 Every diagnosis says which rule fired, so the reasoning is always visible.
 
-## Quickstart
+## Getting started
 
-Requirements: Python 3.11+ and Node.js 18+.
+You need Python 3.11+ and Node.js 18+. From the repo root:
 
 ```powershell
-.\run.ps1            # Windows: first run installs everything, then starts both servers
+.\run.ps1            # Windows
 ```
 ```bash
 ./run.sh             # macOS / Linux / Git Bash
 ```
 
-The backend runs at `http://localhost:8000` and the dashboard at `http://localhost:3000`. In the dashboard, pick a sensor and a fault type, then click **Simulate fault**.
+The first run installs everything (a Python venv with `jaclang==0.11.2`, plus the frontend packages), then starts the backend at `http://localhost:8000` and the dashboard at `http://localhost:3000`. Press Ctrl+C to stop both.
 
-| Command | What it does |
-|---|---|
-| `.\run.ps1 -SetupOnly` / `./run.sh --setup-only` | create `backend/.venv` (pinned `jaclang==0.11.2`) and `npm ci` |
-| `.\run.ps1 -Smoke` / `./run.sh --smoke` | call all 11 API endpoints against a fresh graph |
-| `backend/.venv/Scripts/python tests/regression_test.py` | 7 regression checks for the bugs listed in `CHANGES.md` |
-| `backend/.venv/Scripts/python eval/run_eval.py` | full evaluation → `eval/results.md` |
-| `cd frontend && npx react-scripts test --watchAll=false` | frontend tests |
+Other options: `-SetupOnly` / `--setup-only` installs without starting, and `-BackendOnly` / `--backend-only` starts just the API.
 
-(On macOS/Linux use `backend/.venv/bin/python`.) Stop the app before running the test and eval scripts. They rebuild the saved graph in `backend/.jac/data` and reset it when they finish.
+## Using the dashboard
+
+1. Open `http://localhost:3000` and wait for the **● LIVE JAC BACKEND** badge.
+2. Pick a sensor and a fault type, then click **Simulate fault**.
+3. Watch the feed: the missed heartbeat, the diagnosis and the rule behind it, then either a reroute or a new work order card.
+4. Simulate the same fault again: the duplicate is skipped, not re-dispatched.
+5. Click a sensor on the map to see its battery, signal, router and any open work order.
+6. Click **Reset All Sensors** to start over.
+
+Try **Router overload** to see a self-heal, and **Dead battery** or **Obstruction** to see a work order.
 
 ## API
 
