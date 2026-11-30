@@ -1,25 +1,25 @@
 {
- "commit": "d478d398",
- "date": "2026-11-29T19:17:02",
+ "commit": "6eb09831",
+ "date": "2026-11-29T19:19:20",
  "repeats": 3,
  "controls": [
   {
    "repeat": 0,
    "alerts": [],
    "sensors_checked": 24,
-   "latency_ms": 25.158199947327375
+   "latency_ms": 34.52559979632497
   },
   {
    "repeat": 1,
    "alerts": [],
    "sensors_checked": 24,
-   "latency_ms": 44.63219968602061
+   "latency_ms": 41.435900144279
   },
   {
    "repeat": 2,
    "alerts": [],
    "sensors_checked": 24,
-   "latency_ms": 25.545400101691484
+   "latency_ms": 22.698000073432922
   }
  ],
  "singles": [
@@ -32,7 +32,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 25.693099945783615,
+   "latency_ms": 30.83990002050996,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -46,7 +46,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 27.489100117236376,
+   "latency_ms": 29.06899992376566,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -60,7 +60,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.77580013126135,
+   "latency_ms": 29.738400131464005,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -74,7 +74,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 47.99380013719201,
+   "latency_ms": 90.5607002787292,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -88,7 +88,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.974599946290255,
+   "latency_ms": 55.300799664109945,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -102,7 +102,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 44.21549988910556,
+   "latency_ms": 40.82749970257282,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -116,7 +116,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.317899987101555,
+   "latency_ms": 61.272899620234966,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -130,7 +130,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 59.41260000690818,
+   "latency_ms": 47.27749992161989,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -144,7 +144,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 55.964399594813585,
+   "latency_ms": 86.99619956314564,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -158,7 +158,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.544700153172016,
+   "latency_ms": 68.63020034506917,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -172,7 +172,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 28.35169993340969,
+   "latency_ms": 86.25720022246242,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -186,7 +186,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.15430000796914,
+   "latency_ms": 62.28489987552166,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -200,7 +200,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.535199765115976,
+   "latency_ms": 41.63919994607568,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -214,7 +214,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 46.14629969000816,
+   "latency_ms": 47.79609991237521,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -228,7 +228,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.27120004966855,
+   "latency_ms": 39.587000384926796,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -242,7 +242,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 34.95469968765974,
+   "latency_ms": 53.507000207901,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -256,7 +256,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 40.46360030770302,
+   "latency_ms": 41.31780005991459,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -270,7 +270,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.96030008420348,
+   "latency_ms": 52.67179990187287,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -284,7 +284,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 50.24959985166788,
+   "latency_ms": 92.81319985166192,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -298,7 +298,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.19429998472333,
+   "latency_ms": 62.045300379395485,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -312,7 +312,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.967300049960613,
+   "latency_ms": 37.7275999635458,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -326,7 +326,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.45559962466359,
+   "latency_ms": 43.87499997392297,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -340,7 +340,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 34.72159989178181,
+   "latency_ms": 92.16970019042492,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -354,7 +354,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.448499850928783,
+   "latency_ms": 69.7719999589026,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -368,7 +368,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.365500047802925,
+   "latency_ms": 62.87800008431077,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -382,7 +382,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.068399909883738,
+   "latency_ms": 59.44150034338236,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -396,7 +396,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.287399724125862,
+   "latency_ms": 58.20289999246597,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -410,7 +410,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.47759998217225,
+   "latency_ms": 51.19789997115731,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -424,7 +424,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 47.61239979416132,
+   "latency_ms": 58.21469984948635,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -438,7 +438,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.62389999628067,
+   "latency_ms": 38.724399637430906,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -452,7 +452,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.07190027832985,
+   "latency_ms": 37.696999963372946,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -466,7 +466,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.345200017094612,
+   "latency_ms": 59.900599997490644,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -480,7 +480,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.779399804770947,
+   "latency_ms": 52.62179998680949,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -494,7 +494,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.475000143051147,
+   "latency_ms": 68.23650002479553,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -508,7 +508,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.4231001585722,
+   "latency_ms": 43.9797998405993,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -522,7 +522,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.046699818223715,
+   "latency_ms": 51.40909971669316,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -536,7 +536,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 31.29180008545518,
+   "latency_ms": 39.958199951797724,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -550,7 +550,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.00640033558011,
+   "latency_ms": 60.251299757510424,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -564,7 +564,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.064300253987312,
+   "latency_ms": 68.4511000290513,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -578,7 +578,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 35.741500090807676,
+   "latency_ms": 38.512099999934435,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -592,7 +592,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.094999734312296,
+   "latency_ms": 44.23739993944764,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -606,7 +606,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.738800048828125,
+   "latency_ms": 60.86739990860224,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -620,7 +620,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.25589968636632,
+   "latency_ms": 60.36160001531243,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -634,7 +634,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 55.730000138282776,
+   "latency_ms": 55.015099700540304,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -648,7 +648,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.55360034480691,
+   "latency_ms": 66.51929998770356,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -662,7 +662,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.558399751782417,
+   "latency_ms": 58.08210000395775,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -676,7 +676,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 27.21989993005991,
+   "latency_ms": 58.77690017223358,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -690,7 +690,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.981900066137314,
+   "latency_ms": 47.77060030028224,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -704,7 +704,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 22.962499875575304,
+   "latency_ms": 61.99799990281463,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -718,7 +718,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 28.855900280177593,
+   "latency_ms": 94.4578000344336,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -732,7 +732,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 25.51459986716509,
+   "latency_ms": 44.12940004840493,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -746,7 +746,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 16.33260026574135,
+   "latency_ms": 80.20860003307462,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -760,7 +760,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.273499820381403,
+   "latency_ms": 51.031299866735935,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -774,7 +774,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 34.27270008251071,
+   "latency_ms": 72.46789988130331,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -788,7 +788,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 18.061500042676926,
+   "latency_ms": 174.45149971172214,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -802,7 +802,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.324699882417917,
+   "latency_ms": 154.082499910146,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -816,7 +816,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 27.138900011777878,
+   "latency_ms": 41.514699812978506,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -830,7 +830,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 26.550099719315767,
+   "latency_ms": 82.39270001649857,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -844,7 +844,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 45.88769981637597,
+   "latency_ms": 63.74299991875887,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -858,7 +858,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.286800339818,
+   "latency_ms": 48.035799991339445,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -872,7 +872,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 23.028200026601553,
+   "latency_ms": 44.369999784976244,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -886,7 +886,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.815799918025732,
+   "latency_ms": 100.84880003705621,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -900,7 +900,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 22.923799697309732,
+   "latency_ms": 54.89599984139204,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -914,7 +914,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 40.127699729055166,
+   "latency_ms": 46.73249972984195,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -928,7 +928,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 29.24280008301139,
+   "latency_ms": 73.87720001861453,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -942,7 +942,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.667200416326523,
+   "latency_ms": 95.24609986692667,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -956,7 +956,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.614199806004763,
+   "latency_ms": 40.422999765723944,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -970,7 +970,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.649299956858158,
+   "latency_ms": 43.04440040141344,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -984,7 +984,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 22.901100106537342,
+   "latency_ms": 130.4554999805987,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -998,7 +998,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.798800211399794,
+   "latency_ms": 72.15199992060661,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -1012,7 +1012,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 23.49659986793995,
+   "latency_ms": 57.15860007330775,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -1026,7 +1026,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 36.816699896007776,
+   "latency_ms": 100.12939991429448,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -1040,7 +1040,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 34.48220016434789,
+   "latency_ms": 61.805699951946735,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1054,7 +1054,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.865000154823065,
+   "latency_ms": 76.9472997635603,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1068,7 +1068,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.181599859148264,
+   "latency_ms": 32.69999986514449,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1082,7 +1082,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 52.31820000335574,
+   "latency_ms": 61.517300084233284,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1096,7 +1096,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.175800167024136,
+   "latency_ms": 78.94630031660199,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1110,7 +1110,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.5215000025928,
+   "latency_ms": 66.56270008534193,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1124,7 +1124,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.766499996185303,
+   "latency_ms": 77.58710021153092,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1138,7 +1138,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.678500041365623,
+   "latency_ms": 51.32590001448989,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1152,7 +1152,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.935099709779024,
+   "latency_ms": 68.69689980521798,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1166,7 +1166,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.94280021265149,
+   "latency_ms": 60.53100014105439,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1180,7 +1180,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 30.526800081133842,
+   "latency_ms": 43.53239992633462,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1194,7 +1194,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.630400024354458,
+   "latency_ms": 64.57749987021089,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1208,7 +1208,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.041400153189898,
+   "latency_ms": 33.986200112849474,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1222,7 +1222,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.68990033492446,
+   "latency_ms": 45.39939993992448,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1236,7 +1236,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.7181999348104,
+   "latency_ms": 35.04570014774799,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1250,7 +1250,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.676799722015858,
+   "latency_ms": 62.9270002245903,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1264,7 +1264,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.745999809354544,
+   "latency_ms": 56.11370038241148,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1278,7 +1278,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.49179983139038,
+   "latency_ms": 57.586099952459335,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1292,7 +1292,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 30.59510001912713,
+   "latency_ms": 58.548899833112955,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1306,7 +1306,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 30.235399957746267,
+   "latency_ms": 48.495800234377384,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1320,7 +1320,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 31.439299695193768,
+   "latency_ms": 54.03839983046055,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1334,7 +1334,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 87.04670006409287,
+   "latency_ms": 112.1341004036367,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1348,7 +1348,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 25.764700025320053,
+   "latency_ms": 69.21089999377728,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1362,7 +1362,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 47.41899995133281,
+   "latency_ms": 59.909900184720755,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1376,7 +1376,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.88510026037693,
+   "latency_ms": 36.75009962171316,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1390,7 +1390,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.701899986714125,
+   "latency_ms": 45.75950000435114,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1404,7 +1404,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.287199575453997,
+   "latency_ms": 74.88119974732399,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1418,7 +1418,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 25.471400003880262,
+   "latency_ms": 45.66699964925647,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1432,7 +1432,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.56809988245368,
+   "latency_ms": 33.476400189101696,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1446,7 +1446,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.56419989094138,
+   "latency_ms": 42.95259993523359,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1460,7 +1460,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.13019998371601,
+   "latency_ms": 34.15920026600361,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1474,7 +1474,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.80479995533824,
+   "latency_ms": 52.62359976768494,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1488,7 +1488,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.04459998011589,
+   "latency_ms": 41.90219985321164,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1502,7 +1502,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.34910023212433,
+   "latency_ms": 38.05029997602105,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1516,7 +1516,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.576100029051304,
+   "latency_ms": 43.942099902778864,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1530,7 +1530,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 32.24830003455281,
+   "latency_ms": 73.21040006354451,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1544,7 +1544,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.77799988165498,
+   "latency_ms": 44.412000104784966,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1558,7 +1558,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.76419999077916,
+   "latency_ms": 39.82229996472597,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1572,7 +1572,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.950300127267838,
+   "latency_ms": 74.28749976679683,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1586,7 +1586,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.00720040127635,
+   "latency_ms": 41.92770039662719,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1600,7 +1600,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.903300028294325,
+   "latency_ms": 52.82839993014932,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1614,7 +1614,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 15.850900206714869,
+   "latency_ms": 34.93169974535704,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1628,7 +1628,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 27.85799978300929,
+   "latency_ms": 33.994900062680244,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1642,7 +1642,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 16.831899993121624,
+   "latency_ms": 64.53939992934465,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1656,7 +1656,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.72460025921464,
+   "latency_ms": 54.10519987344742,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1670,7 +1670,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.97090023383498,
+   "latency_ms": 50.03250017762184,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1684,7 +1684,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.06449968740344,
+   "latency_ms": 43.4264000505209,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1698,7 +1698,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 63.38150007650256,
+   "latency_ms": 39.59030006080866,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1712,7 +1712,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.475300028920174,
+   "latency_ms": 35.89170007035136,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1726,7 +1726,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.32870005071163,
+   "latency_ms": 37.096299696713686,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1740,7 +1740,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.81279995664954,
+   "latency_ms": 33.78869965672493,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1754,7 +1754,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 48.460000194609165,
+   "latency_ms": 68.83489992469549,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1768,7 +1768,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.713600002229214,
+   "latency_ms": 70.27589995414019,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1782,7 +1782,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.95780025050044,
+   "latency_ms": 48.25270036235452,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1796,7 +1796,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.673299726098776,
+   "latency_ms": 43.49830001592636,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1810,7 +1810,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.060700364410877,
+   "latency_ms": 65.76320016756654,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1824,7 +1824,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.537400152534246,
+   "latency_ms": 44.62729999795556,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1838,7 +1838,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.03529980033636,
+   "latency_ms": 64.29720018059015,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1852,7 +1852,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.3490002527833,
+   "latency_ms": 62.19410011544824,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1866,7 +1866,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.091099992394447,
+   "latency_ms": 48.04550018161535,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1880,7 +1880,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.04339964315295,
+   "latency_ms": 36.22280014678836,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1894,7 +1894,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.386900279670954,
+   "latency_ms": 43.57839981094003,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1908,7 +1908,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.109200082719326,
+   "latency_ms": 70.35860000178218,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1922,7 +1922,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.781399983912706,
+   "latency_ms": 53.94680006429553,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1936,7 +1936,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.785999950021505,
+   "latency_ms": 69.02940012514591,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1950,7 +1950,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.25530021637678,
+   "latency_ms": 43.07830007746816,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1964,7 +1964,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.283700294792652,
+   "latency_ms": 29.1101997718215,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1978,7 +1978,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.79320016130805,
+   "latency_ms": 45.388500206172466,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -1992,7 +1992,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.763599917292595,
+   "latency_ms": 44.35590002685785,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2006,7 +2006,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.470699813216925,
+   "latency_ms": 35.15100013464689,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2020,7 +2020,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.625200279057026,
+   "latency_ms": 59.57109993323684,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2034,7 +2034,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.957000225782394,
+   "latency_ms": 60.87050028145313,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2048,7 +2048,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.04820031672716,
+   "latency_ms": 67.08979979157448,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2062,7 +2062,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 40.06850020959973,
+   "latency_ms": 72.10209965705872,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2076,7 +2076,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 35.64730007201433,
+   "latency_ms": 36.006299778819084,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2090,7 +2090,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.9693000651896,
+   "latency_ms": 51.93360010161996,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2104,7 +2104,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.75739996507764,
+   "latency_ms": 35.922800190746784,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2118,7 +2118,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.185899920761585,
+   "latency_ms": 42.64230001717806,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2132,7 +2132,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.905200090259314,
+   "latency_ms": 39.73270021378994,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2146,7 +2146,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.51440004631877,
+   "latency_ms": 50.25599990040064,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2160,7 +2160,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 34.23039987683296,
+   "latency_ms": 55.894500110298395,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2174,7 +2174,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.993600133806467,
+   "latency_ms": 56.06309976428747,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2188,7 +2188,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 35.4009997099638,
+   "latency_ms": 53.60199976712465,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2202,7 +2202,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 15.062199905514717,
+   "latency_ms": 81.18919981643558,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2216,7 +2216,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 34.40940007567406,
+   "latency_ms": 41.08850006014109,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2230,7 +2230,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 15.930899884551764,
+   "latency_ms": 65.68210013210773,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2244,7 +2244,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 22.225599735975266,
+   "latency_ms": 52.33999993652105,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2258,7 +2258,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.538199856877327,
+   "latency_ms": 57.67450015991926,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2272,7 +2272,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.51099978759885,
+   "latency_ms": 37.450999952852726,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2286,7 +2286,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.287100061774254,
+   "latency_ms": 63.045599963516,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2300,7 +2300,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.89790005609393,
+   "latency_ms": 54.73050009459257,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2314,7 +2314,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 15.994899906218052,
+   "latency_ms": 32.82380010932684,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2328,7 +2328,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.973999984562397,
+   "latency_ms": 35.80089984461665,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2342,7 +2342,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.326199777424335,
+   "latency_ms": 43.998499866575,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2356,7 +2356,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.856700371950865,
+   "latency_ms": 42.19290008768439,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2370,7 +2370,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 23.428799584507942,
+   "latency_ms": 60.91970019042492,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -2384,7 +2384,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 15.97800012677908,
+   "latency_ms": 56.36539962142706,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2398,7 +2398,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 32.838200218975544,
+   "latency_ms": 43.061799835413694,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2412,7 +2412,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.52309999614954,
+   "latency_ms": 35.55600019171834,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2426,7 +2426,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.894600216299295,
+   "latency_ms": 32.1301999501884,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2440,7 +2440,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 25.103799998760223,
+   "latency_ms": 36.52689978480339,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2454,7 +2454,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.185200188308954,
+   "latency_ms": 62.48040031641722,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2468,7 +2468,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.978499807417393,
+   "latency_ms": 50.00789975747466,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2482,7 +2482,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.56749989464879,
+   "latency_ms": 127.8651999309659,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2496,7 +2496,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.55950004979968,
+   "latency_ms": 36.946000065654516,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2510,7 +2510,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.61259998381138,
+   "latency_ms": 55.966099724173546,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2524,7 +2524,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.45440024510026,
+   "latency_ms": 77.47749984264374,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2538,7 +2538,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.262100268155336,
+   "latency_ms": 44.90160010755062,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2552,7 +2552,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 15.853799879550934,
+   "latency_ms": 64.93390025570989,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2566,7 +2566,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.638099923729897,
+   "latency_ms": 56.38960003852844,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2580,7 +2580,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.519300062209368,
+   "latency_ms": 64.72599972039461,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2594,7 +2594,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.89019987359643,
+   "latency_ms": 54.98290015384555,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2608,7 +2608,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 29.472900088876486,
+   "latency_ms": 43.38870011270046,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2622,7 +2622,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.393199890851974,
+   "latency_ms": 57.7484997920692,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2636,7 +2636,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.75139991939068,
+   "latency_ms": 32.41560002788901,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2650,7 +2650,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.56309986114502,
+   "latency_ms": 53.46610024571419,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2664,7 +2664,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.92520021647215,
+   "latency_ms": 41.62630019709468,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2678,7 +2678,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.69720019772649,
+   "latency_ms": 46.92089976742864,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2692,7 +2692,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.67229972779751,
+   "latency_ms": 45.7479003816843,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2706,7 +2706,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.53960007429123,
+   "latency_ms": 41.02130001410842,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2720,7 +2720,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.96349962428212,
+   "latency_ms": 40.18229991197586,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2734,7 +2734,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.310100004076958,
+   "latency_ms": 42.03050024807453,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2748,7 +2748,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.701099954545498,
+   "latency_ms": 43.82609995082021,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2762,7 +2762,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.04689972475171,
+   "latency_ms": 43.56449982151389,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2776,7 +2776,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.11990002170205,
+   "latency_ms": 44.11910008639097,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2790,7 +2790,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 25.006199721246958,
+   "latency_ms": 59.10320021212101,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2804,7 +2804,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 13.790000230073929,
+   "latency_ms": 38.89259975403547,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2818,7 +2818,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 32.75420004501939,
+   "latency_ms": 43.102600146085024,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2832,7 +2832,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.706999849528074,
+   "latency_ms": 44.44019962102175,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2846,7 +2846,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 44.244599994271994,
+   "latency_ms": 62.078299932181835,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2860,7 +2860,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.895399920642376,
+   "latency_ms": 62.36029975116253,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2874,7 +2874,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.45930004492402,
+   "latency_ms": 74.2181995883584,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2888,7 +2888,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.543999943882227,
+   "latency_ms": 55.600699968636036,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2902,7 +2902,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 14.11199988797307,
+   "latency_ms": 48.12679998576641,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2916,7 +2916,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.33199994266033,
+   "latency_ms": 60.62659993767738,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2930,7 +2930,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.251199923455715,
+   "latency_ms": 55.50629971548915,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2944,7 +2944,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.805100306868553,
+   "latency_ms": 51.427800208330154,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2958,7 +2958,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.344599779695272,
+   "latency_ms": 72.46940024197102,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2972,7 +2972,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.194600198417902,
+   "latency_ms": 86.13499999046326,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -2986,7 +2986,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.286799874156713,
+   "latency_ms": 54.72259968519211,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3000,7 +3000,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.667900159955025,
+   "latency_ms": 62.92260019108653,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3014,7 +3014,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.06969976052642,
+   "latency_ms": 72.83159997314215,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3028,7 +3028,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 13.467700220644474,
+   "latency_ms": 56.70179985463619,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3042,7 +3042,7 @@
    "expected": "BATTERY_DEAD",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 35.897799767553806,
+   "latency_ms": 116.95799976587296,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3056,7 +3056,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.73200000450015,
+   "latency_ms": 133.54920037090778,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3070,7 +3070,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.516199965029955,
+   "latency_ms": 56.53279973194003,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3084,7 +3084,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.82120008021593,
+   "latency_ms": 57.723000179976225,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3098,7 +3098,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.86559991911054,
+   "latency_ms": 60.54820027202368,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3112,7 +3112,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 41.43519978970289,
+   "latency_ms": 83.5508001036942,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3126,7 +3126,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.904199842363596,
+   "latency_ms": 103.57020003721118,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3140,7 +3140,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.49700003489852,
+   "latency_ms": 94.75759975612164,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3154,7 +3154,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.658500000834465,
+   "latency_ms": 79.63809976354241,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3168,7 +3168,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.38580011948943,
+   "latency_ms": 53.33810020238161,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3182,7 +3182,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 24.637699592858553,
+   "latency_ms": 114.24299981445074,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3196,7 +3196,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 17.774099949747324,
+   "latency_ms": 115.53410021588206,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3210,7 +3210,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.709999974817038,
+   "latency_ms": 85.21190006285906,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3224,7 +3224,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.76239976286888,
+   "latency_ms": 50.758099649101496,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3238,7 +3238,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 32.350500114262104,
+   "latency_ms": 72.05329975113273,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3252,7 +3252,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.18180004134774,
+   "latency_ms": 45.70419993251562,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3266,7 +3266,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.197599954903126,
+   "latency_ms": 80.05410013720393,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3280,7 +3280,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.238999906927347,
+   "latency_ms": 56.76099983975291,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3294,7 +3294,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.835499580949545,
+   "latency_ms": 57.38099990412593,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3308,7 +3308,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 43.32119971513748,
+   "latency_ms": 61.06800027191639,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3322,7 +3322,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 35.170100163668394,
+   "latency_ms": 46.58890003338456,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3336,7 +3336,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 31.824199948459864,
+   "latency_ms": 62.27779993787408,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3350,7 +3350,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 26.26900002360344,
+   "latency_ms": 67.50700017437339,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3364,7 +3364,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 23.38249981403351,
+   "latency_ms": 59.94300032034516,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3378,7 +3378,7 @@
    "expected": "PHYSICAL_OBSTRUCTION",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.58310028910637,
+   "latency_ms": 68.75400012359023,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3392,7 +3392,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 34.341400023549795,
+   "latency_ms": 52.27370001375675,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3406,7 +3406,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 37.10650000721216,
+   "latency_ms": 52.744199987500906,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3420,7 +3420,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 39.95319968089461,
+   "latency_ms": 49.42789999768138,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3434,7 +3434,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 32.298400066792965,
+   "latency_ms": 66.3612000644207,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3448,7 +3448,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 50.81970011815429,
+   "latency_ms": 74.1655002348125,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3462,7 +3462,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 35.48299986869097,
+   "latency_ms": 60.20010029897094,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3476,7 +3476,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 27.00820006430149,
+   "latency_ms": 82.48730003833771,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3490,7 +3490,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 15.386499930173159,
+   "latency_ms": 64.63989987969398,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3504,7 +3504,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 27.074599638581276,
+   "latency_ms": 59.57289971411228,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3518,7 +3518,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 35.7769001275301,
+   "latency_ms": 95.64189985394478,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3532,7 +3532,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.55559989437461,
+   "latency_ms": 169.71770022064447,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3546,7 +3546,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 18.227399792522192,
+   "latency_ms": 60.90259971097112,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3560,7 +3560,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 36.53310006484389,
+   "latency_ms": 47.54339996725321,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3574,7 +3574,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 16.106899827718735,
+   "latency_ms": 48.13320003449917,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3588,7 +3588,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 36.94609971717,
+   "latency_ms": 76.00410003215075,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3602,7 +3602,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.399900127202272,
+   "latency_ms": 59.516599867492914,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3616,7 +3616,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 18.682700116187334,
+   "latency_ms": 78.12299998477101,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3630,7 +3630,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 21.107499953359365,
+   "latency_ms": 68.9741000533104,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3644,7 +3644,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.88090029731393,
+   "latency_ms": 90.63740028068423,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3658,7 +3658,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 19.141600001603365,
+   "latency_ms": 47.93850006535649,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3672,7 +3672,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 20.984100177884102,
+   "latency_ms": 133.32500029355288,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3686,7 +3686,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.736700363457203,
+   "latency_ms": 97.0570002682507,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3700,7 +3700,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 17.584699671715498,
+   "latency_ms": 68.78269976004958,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3714,7 +3714,7 @@
    "expected": "ROUTER_OVERLOAD",
    "action": "reroute",
    "work_orders": 0,
-   "latency_ms": 22.203299682587385,
+   "latency_ms": 43.342200107872486,
    "false_alarms": [],
    "second_run_action": "none",
    "duplicate_work_orders": 0
@@ -3728,7 +3728,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 42.026900220662355,
+   "latency_ms": 41.913799941539764,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3742,7 +3742,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.351600039750338,
+   "latency_ms": 67.12529994547367,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3756,7 +3756,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 34.54959997907281,
+   "latency_ms": 49.59800001233816,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3770,7 +3770,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 40.440999902784824,
+   "latency_ms": 53.433199878782034,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3784,7 +3784,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.49559975787997,
+   "latency_ms": 66.35010009631515,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3798,7 +3798,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.77179977297783,
+   "latency_ms": 52.22479999065399,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3812,7 +3812,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.41469993814826,
+   "latency_ms": 50.653900019824505,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3826,7 +3826,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 35.625800024718046,
+   "latency_ms": 40.57270009070635,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3840,7 +3840,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.0395998544991,
+   "latency_ms": 71.90119987353683,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3854,7 +3854,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 39.361899718642235,
+   "latency_ms": 154.90159997716546,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3868,7 +3868,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.084399729967117,
+   "latency_ms": 56.61159986630082,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3882,7 +3882,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 33.426899928599596,
+   "latency_ms": 58.25330037623644,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3896,7 +3896,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 19.595699850469828,
+   "latency_ms": 66.89679995179176,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3910,7 +3910,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 21.54109999537468,
+   "latency_ms": 59.80490008369088,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3924,7 +3924,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.87539993226528,
+   "latency_ms": 53.8315000012517,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3938,7 +3938,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 18.475099932402372,
+   "latency_ms": 43.838399928063154,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3952,7 +3952,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.42140020057559,
+   "latency_ms": 58.81110019981861,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3966,7 +3966,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.10919991135597,
+   "latency_ms": 68.09729989618063,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3980,7 +3980,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 22.604200057685375,
+   "latency_ms": 54.28180005401373,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -3994,7 +3994,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 38.13329990953207,
+   "latency_ms": 60.79779984429479,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -4008,7 +4008,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 36.79870022460818,
+   "latency_ms": 61.093199998140335,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -4022,7 +4022,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 20.763699896633625,
+   "latency_ms": 36.43940016627312,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -4036,7 +4036,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 44.356999918818474,
+   "latency_ms": 51.201400347054005,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -4050,7 +4050,7 @@
    "expected": "HARDWARE_FAULT",
    "action": "work_order",
    "work_orders": 1,
-   "latency_ms": 37.50969981774688,
+   "latency_ms": 49.17929973453283,
    "false_alarms": [],
    "second_run_action": "suppressed",
    "duplicate_work_orders": 0
@@ -4060,7 +4060,7 @@
   {
    "repeat": 0,
    "scenario": "M1 obstruction + overload, same router",
-   "latency_ms": 20.32480016350746,
+   "latency_ms": 55.16579980030656,
    "per_fault": {
     "SEN-001": {
      "mode": "obstruction",
@@ -4094,7 +4094,7 @@
   {
    "repeat": 0,
    "scenario": "M2 battery + overload, same router",
-   "latency_ms": 20.66619973629713,
+   "latency_ms": 81.19409997016191,
    "per_fault": {
     "SEN-003": {
      "mode": "battery",
@@ -4128,7 +4128,7 @@
   {
    "repeat": 0,
    "scenario": "M3 three faults, three routers",
-   "latency_ms": 23.84050004184246,
+   "latency_ms": 153.33500038832426,
    "per_fault": {
     "SEN-006": {
      "mode": "obstruction",
@@ -4171,7 +4171,7 @@
   {
    "repeat": 0,
    "scenario": "M4 overload on all 4 routers",
-   "latency_ms": 27.493099682033062,
+   "latency_ms": 103.27059961855412,
    "per_fault": {
     "SEN-001": {
      "mode": "router_overload",
@@ -4223,7 +4223,7 @@
   {
    "repeat": 0,
    "scenario": "M5 two overloads, same router",
-   "latency_ms": 21.223600022494793,
+   "latency_ms": 65.71680027991533,
    "per_fault": {
     "SEN-007": {
      "mode": "router_overload",
@@ -4257,7 +4257,7 @@
   {
    "repeat": 0,
    "scenario": "M6 zone outage (7 sensors, RTR-002)",
-   "latency_ms": 46.01059993728995,
+   "latency_ms": 201.19170006364584,
    "per_fault": {
     "SEN-006": {
      "mode": "hardware",
@@ -4336,7 +4336,7 @@
   {
    "repeat": 1,
    "scenario": "M1 obstruction + overload, same router",
-   "latency_ms": 20.024199970066547,
+   "latency_ms": 43.718500062823296,
    "per_fault": {
     "SEN-001": {
      "mode": "obstruction",
@@ -4370,7 +4370,7 @@
   {
    "repeat": 1,
    "scenario": "M2 battery + overload, same router",
-   "latency_ms": 37.08310006186366,
+   "latency_ms": 57.67419980838895,
    "per_fault": {
     "SEN-003": {
      "mode": "battery",
@@ -4404,7 +4404,7 @@
   {
    "repeat": 1,
    "scenario": "M3 three faults, three routers",
-   "latency_ms": 22.64950005337596,
+   "latency_ms": 80.10620018467307,
    "per_fault": {
     "SEN-006": {
      "mode": "obstruction",
@@ -4447,7 +4447,7 @@
   {
    "repeat": 1,
    "scenario": "M4 overload on all 4 routers",
-   "latency_ms": 42.06670029088855,
+   "latency_ms": 111.09689995646477,
    "per_fault": {
     "SEN-001": {
      "mode": "router_overload",
@@ -4499,7 +4499,7 @@
   {
    "repeat": 1,
    "scenario": "M5 two overloads, same router",
-   "latency_ms": 21.371899638324976,
+   "latency_ms": 112.11809981614351,
    "per_fault": {
     "SEN-007": {
      "mode": "router_overload",
@@ -4533,7 +4533,7 @@
   {
    "repeat": 1,
    "scenario": "M6 zone outage (7 sensors, RTR-002)",
-   "latency_ms": 30.726400204002857,
+   "latency_ms": 119.19449968263507,
    "per_fault": {
     "SEN-006": {
      "mode": "hardware",
@@ -4612,7 +4612,7 @@
   {
    "repeat": 2,
    "scenario": "M1 obstruction + overload, same router",
-   "latency_ms": 39.03519967570901,
+   "latency_ms": 162.34350018203259,
    "per_fault": {
     "SEN-001": {
      "mode": "obstruction",
@@ -4646,7 +4646,7 @@
   {
    "repeat": 2,
    "scenario": "M2 battery + overload, same router",
-   "latency_ms": 50.552299711853266,
+   "latency_ms": 53.89579990878701,
    "per_fault": {
     "SEN-003": {
      "mode": "battery",
@@ -4680,7 +4680,7 @@
   {
    "repeat": 2,
    "scenario": "M3 three faults, three routers",
-   "latency_ms": 44.75050000473857,
+   "latency_ms": 48.54849958792329,
    "per_fault": {
     "SEN-006": {
      "mode": "obstruction",
@@ -4723,7 +4723,7 @@
   {
    "repeat": 2,
    "scenario": "M4 overload on all 4 routers",
-   "latency_ms": 24.181200191378593,
+   "latency_ms": 51.32340034469962,
    "per_fault": {
     "SEN-001": {
      "mode": "router_overload",
@@ -4775,7 +4775,7 @@
   {
    "repeat": 2,
    "scenario": "M5 two overloads, same router",
-   "latency_ms": 52.65910038724542,
+   "latency_ms": 47.873799689114094,
    "per_fault": {
     "SEN-007": {
      "mode": "router_overload",
@@ -4809,7 +4809,7 @@
   {
    "repeat": 2,
    "scenario": "M6 zone outage (7 sensors, RTR-002)",
-   "latency_ms": 27.311000041663647,
+   "latency_ms": 74.47300013154745,
    "per_fault": {
     "SEN-006": {
      "mode": "hardware",
