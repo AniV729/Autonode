@@ -1,6 +1,6 @@
 # Baseline vs. changes
 
-"Before" = hackathon `main` at `ed769f18` (audited in [AUDIT.md](AUDIT.md)). "After" = `main` after PRs #3–#7.
+"Before" = hackathon `main` at `ed769f18` (audited in [AUDIT.md](AUDIT.md)). "After" = `main` after PRs #3–#8.
 All runs: Windows 11, Python 3.13.1, Node 24.13.1, 2026-11-29. Every number comes from the command shown next to it.
 
 | # | Metric | Before | After | Command |
@@ -40,6 +40,8 @@ All runs: Windows 11, Python 3.13.1, Node 24.13.1, 2026-11-29. Every number come
 | UI reports success on a work order | read top-level `reports[0]`; Jac nests it under `data.reports`, and the endpoint's report is last | unwrap envelope, take last report, surface `data.error` | #5 |
 | Reroute "cured" an obstructed sensor (found by the eval, scenario M1) | `ReroutingAgent` cleared any injected fault | only router congestion is cured; other faults escalate next run (M1 2nd-run work orders 0 → 3) | #6 |
 | Eval/latency inflated ~2 s per call | Python `urllib` tries IPv6 for `localhost` on Windows | clients use `127.0.0.1` | #6 |
+| `run.ps1` started the app but `'react-scripts' is not recognized` (existing checkouts) | setup checked only that `node_modules/.bin` existed; #3 left empty folders behind | check for the `react-scripts` binary | #8 |
+| Demo opened with 7 sensors already down after running the eval | tests/eval share `backend/.jac/data` and ended with faults injected | reset the graph before exiting | #8 |
 
 ## Not done / flagged
 
