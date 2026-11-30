@@ -128,4 +128,4 @@ run.ps1, run.sh          one-command setup and run
 
 ## Team
 
-**Anirudh (AniV729)**, **Anish Nandamuri**, and **Pedro Almeida**. 3rd place at the Velric x The Foundry Hackathon.
+autonode was developed by **Anirudh Venkat**, **Pedro Almeida**, and **Anish Nandamuri**. It won 3rd place at the Velric x The Foundry Hackathon.

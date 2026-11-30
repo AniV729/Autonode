@@ -1,4 +1,4 @@
-"""Regression checks for the bugs found in AUDIT.md. Starts its own backend.
+"""Regression checks for pipeline behavior. Starts its own backend.
 
     python tests/regression_test.py
 
