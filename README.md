@@ -105,42 +105,27 @@ cd frontend; npx react-scripts test --watchAll=false    # dashboard tests
 
 On macOS/Linux, use `./run.sh --smoke` and `backend/.venv/bin/python`. Stop the app before running these, because they rebuild the saved graph.
 
-## Technical limitations
+## Notes
 
-- **Simulated data only.** One synthetic warehouse, no real devices, no field validation.
-- **Circular evaluation.** The fault injector and the rules were written together, so single-fault agreement shows consistency, not accuracy on real failures. Multi-fault scenarios show where the rules break down.
-- **Rule-based.** Thresholds (20 %, 85 %, −80 dBm, 60/120 s, 70 %) are hand-picked, not learned or calibrated. Rules are checked in order, so one fault can mask another.
-- **Rerouting is a simulated reassignment.** It ignores geography and radio range: any router counts as an alternative.
-- **Healthy heartbeats are simulated** for every sensor without an injected fault. A real deployment would rely on `api_ingest`.
-- **In-memory counters** (`automation_runtime.py`) reset when the server restarts. Work orders are only sent if Slack/SMTP is configured.
-- `run.sh` was verified in Git Bash on Windows, not on macOS/Linux.
-
-## Future work
-
-- Replay real or public sensor telemetry (heartbeat gaps, RSSI, battery curves) instead of injected faults, and measure detection delay and false alarms on it.
-- Label a sample of real incidents and compare the rules against them; consider an optional LLM/ML classifier only once there is ground truth to evaluate it against.
-- Geography-aware rerouting (radio range, hop count) and a work-order lifecycle (acknowledge / close).
-- Persist work orders and metrics; CI that runs the smoke, regression and eval scripts.
+- Sensor data and faults are simulated: one synthetic warehouse, no physical devices.
+- The diagnosis is rule-based, with fixed thresholds (20 % battery, 85 % router load, −80 dBm, 60/120 s heartbeat). No machine learning is involved.
+- Rerouting reassigns the sensor inside the model; it doesn't account for physical radio range.
+- Counters and work-order history are kept in memory and reset when the backend restarts.
 
 ## Project structure
 
 ```
 backend/
-  main.jac               graph nodes + pipeline walkers (rules, reroute, dedup, simulator)
-  server.jac             REST endpoints (walker:pub api_*)
-  automation_runtime.py  in-memory counters, work-order history   (Anish Nandamuri)
-  notify.py              Slack / SMTP work-order notifications    (Anish Nandamuri)
-  requirements.txt       jaclang==0.11.2
-frontend/src/App.js      React dashboard (map, pipeline feed, work orders)
-tests/                   smoke_test.py, regression_test.py
-eval/                    run_eval.py, results.md, results.json
+  main.jac               graph model + pipeline walkers
+  server.jac             REST API (walker:pub api_*)
+  automation_runtime.py  counters and work-order history
+  notify.py              Slack / email work-order alerts
+frontend/src/App.js      React dashboard
+tests/                   smoke and regression tests
+eval/                    simulated-fault evaluation
 run.ps1, run.sh          one-command setup and run
-AUDIT.md, CHANGES.md     audit of the hackathon version; before/after evidence
 ```
 
-## Credits
+## Team
 
-Built at the Jaseci Hackathon (Feb 27–28, 2026) by **Anirudh (AniV729)**, **Anish Nandamuri**, and **Pedro Almeida**. See [AUTHORSHIP.md](AUTHORSHIP.md) for git-level contribution facts.
-`automation_runtime.py`, `notify.py`, and the work-order data structure were written by Anish Nandamuri on the `anish` branch and restored to `main` in #3.
-
-No license has been chosen yet. That needs agreement from all three contributors.
+**Anirudh (AniV729)**, **Anish Nandamuri**, and **Pedro Almeida**. 3rd place at the Velric x The Foundry Hackathon.
